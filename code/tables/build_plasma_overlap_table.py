@@ -168,7 +168,7 @@ def build(out, stem=STEM, label="", csv_only=False):
     for df, name, title, desc in [
         (s1, "Peptides", f"{label}Plasma peptides in Ribo-seq smORFs",
          "Each reported (tier A or B) plasma peptide absent from UniProt, searched in the protein of every smORF "
-         "(150 codons or fewer) of the nine Ribo-seq datasets, whatever its evidence set (I and L treated as equal). "
+         "(150 aa or shorter) of the nine Ribo-seq datasets, in any set (I and L treated as equal). "
          "Comprehensive smORF: the peptide lies in a smORF that is Comprehensive (or Primary) in at least one dataset. "
          "Excluded smORF only: it lies only in smORFs excluded in every dataset."),
         (s2, "Short ORFs", f"{label}smORFs containing a plasma peptide",

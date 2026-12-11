@@ -89,8 +89,9 @@ TITLES = {
            "DESeq2 Wald tests on 24 quadriceps bulk RNA-seq libraries (3 per sex x group x time; design "
            "~ Sex * Group * Time), restricted to smORFs Comprehensive in the quadriceps Ribo-seq dataset. One row per "
            "smORF per contrast. Main effects are equal-cell-weighted. P values are Benjamini-Hochberg adjusted within "
-           "each contrast; significant = padj < 0.05. These tests measure RNA, not translation: an upstream or "
-           "overlapping smORF's count is largely that of its host mRNA under featureCounts -O."),
+           "each contrast; significant = padj < 0.05. These tests measure RNA abundance, not translation. Reads were "
+           "counted with featureCounts -O, which assigns a read to every feature it overlaps: the count of a smORF that "
+           "overlaps an annotated CDS includes reads of that gene."),
 }
 
 PROBLEMS = []

@@ -32,9 +32,7 @@ def key(name):
 # ------------------------------------------------- S2a: datasets and thresholds
 def sheet_dataset_thresholds(wb, totals, problems):
     LIB_NOTE = {
-        "muscle": "Female libraries only",
-        "liver": "A sixth library (479-31) was sequenced but excluded: no read length yielded a usable P-site offset",
-        "beige": "PRICE-only calls (RiboCode found no read length with 3-nt periodicity in either library)",
+        "beige": "RiboCode called no ORFs in either library; all calls are from PRICE",
     }
     ws = wb.create_sheet("S_dataset_thresholds")
     hdr = ["Dataset", "Libraries used (n)", "Libraries", "Calibration CDS (n)",
@@ -47,12 +45,12 @@ def sheet_dataset_thresholds(wb, totals, problems):
         "Calibration CDS = the annotated CDS each dataset's thresholds are fitted on: the longest complete CDS per gene, "
         "stop codon included, with >= 100 pooled P-sites (all of the dataset's libraries). PIF (proportion of in-frame "
         "P-sites) and uniformity thresholds are the 5th percentile of the calibration CDS values; the drop-off threshold "
-        "is their mean (over the CDS whose drop-off can be measured). Thresholds are fitted per dataset and are not "
-        "comparable between datasets or with published values. Comprehensive = smORF (<= 150 aa) called by PRICE "
+        "is their mean (over the CDS whose drop-off can be measured). Thresholds are fitted separately for each dataset. "
+        "Comprehensive = smORF (<= 150 aa) called by PRICE "
         "(BH FDR <= 0.1) or RiboCode (combined P <= 0.05 in at least one library) that passes the evidence filters; "
         "Primary = Comprehensive and PIF, uniformity and drop-off all at or above the dataset's thresholds. Reviewed = "
-        "identical to a Swiss-Prot protein. Primary (%) is of the dataset's Comprehensive smORFs. The catalog row counts "
-        "unique smORFs across datasets, so it is not the sum of the dataset rows.", len(hdr), 6)
+        "identical to a Swiss-Prot protein. Primary (%) is of the dataset's Comprehensive smORFs. The first row counts "
+        "unique smORFs across all datasets and is not the sum of the dataset rows.", len(hdr), 6)
     write_header(ws, 3, hdr, 56)
     r = 4
     put(ws, r, 1, "All datasets (catalog, unique smORFs)", bold=True)
@@ -64,7 +62,6 @@ def sheet_dataset_thresholds(wb, totals, problems):
                    (16, totals["primary_above_cds_median"])]:
         put(ws, r, col, int(v), INT, True)
     put(ws, r, 15, f"=L{r}/I{r}", PCT, True)
-    put(ws, r, 17, "Catalog totals, recomputed from results/catalog/orfs.csv", wrap=True)
     r += 1
     lib_total = 0
     for k in ORDER:
@@ -133,13 +130,18 @@ def sheet_library_qc(wb, src, problems):
         ("RiboCode ORFs called (n)", "ribocode_orfs", INT),
     ]
     WRAP = {"source", "adapter", "kept_lengths", "ribocode_run", "ribocode_lengths"}
+    VALUE_TEXT = {   # library_qc.tsv wording -> the table's
+        "AGATCGGAAGAGCACACGTCT (set in config)": "AGATCGGAAGAGCACACGTCT (specified)",
+        "no: no read length passed metaplots; RiboCode skipped": "no: no read length passed RiboCode's periodicity test",
+        "no: the run stopped before RiboCode (metaplots only)": "no: library excluded before ORF calling",
+    }
     ws = wb.create_sheet("S_library_qc")
     hdr = [h for h, _, _ in LIBCOLS]
     write_title(ws,
         "Table S2 (continued). Ribo-seq library quality and read-length usability",
         "One row per Ribo-seq library used, and liver 479-31, which was sequenced but excluded because no read length "
-        "yielded a usable P-site offset; its values come from an earlier run that lacked some later checks (blank "
-        "cells). Reads: 3' adapter trimmed with Trim Galore "
+        "yielded a usable P-site offset (blank cells: not measured for this library). Heart: ENA runs ERR3367792 "
+        "and ERR3367796 each contain six libraries in sequence; block n is the nth. Reads: 3' adapter trimmed with Trim Galore "
         "(reads under 20 nt dropped), rRNA removed with SortMeRNA, then aligned with STAR to GRCm39 + Ensembl 110; this "
         "alignment gives the P-sites and PRICE's input. Uniquely and multi-mapped are % of reads entering STAR (multi-mapped "
         "includes reads mapping to too many loci). The hybrid index adds the novel transcripts and is RiboCode's input. "
@@ -149,8 +151,8 @@ def sheet_library_qc(wb, src, problems):
         "(chance is 33%). Only kept lengths give P-sites, and every library was scored on its kept lengths. "
         "Start-codon peak ratio = P-sites per codon at the "
         "start codon over codons 11-19 (12 or more would mark a translation-initiation library). Unique P-sites come from "
-        "uniquely mapped reads of kept lengths; in annotated CDS = inside an Ensembl CDS on the same strand; the chrM share "
-        "is shown because mitochondrial reads are a large part of the heart libraries. RiboCode: read lengths its "
+        "uniquely mapped reads of kept lengths; in annotated CDS = inside an Ensembl CDS on the same strand; on chrM = on "
+        "the mitochondrial genome. RiboCode: read lengths its "
         "periodicity test accepts (frame 0 at least 65%, P < 0.001), with RiboCode's own P-site offset, which can differ "
         "from the selected offset by a multiple of 3 nt (same frame). When no length passes, RiboCode is skipped for that "
         "library. RiboCode ORFs = every ORF it called, any length, before the catalog filters.", len(hdr), 12)
@@ -169,7 +171,7 @@ def sheet_library_qc(wb, src, problems):
             elif fmt:
                 put(ws, r, j, float(v), fmt)
             else:
-                put(ws, r, j, str(v), wrap=col in WRAP)
+                put(ws, r, j, VALUE_TEXT.get(str(v), str(v)), wrap=col in WRAP)
         r += 1
     widths(ws, [20, 18, 26, 8, 13, 24, 10, 10, 13, 9, 13, 13, 10, 10, 10, 10, 10, 13, 12, 9, 24, 10,
                 10, 9, 13, 13, 10, 10, 22, 22, 11])
@@ -224,10 +226,10 @@ def sheet_cds_sensitivity(wb, src):
         "be measured counts as a fail. Drop-off is not measurable when there are no P-sites in the 15 nt on either side "
         "of the stop codon. Comprehensive = a caller ORF (PRICE at BH FDR <= 0.1, or RiboCode) ends at the CDS stop "
         "codon in the same frame; exact = same exon chain. PIF and uniformity pass about 95% by construction (their "
-        "thresholds are the 5th percentile of this set) and the drop-off threshold is this set's mean, so this measures "
-        "the cost of requiring all three scores, not an independent false-negative rate. PRICE mostly reports an "
-        "N-terminally truncated start, so its exact-structure rate is low. Annotated CDS are long and well covered: "
-        "these rates are an upper bound on smORF sensitivity. Beige is PRICE-only (RiboCode produced no calls).",
+        "thresholds are the 5th percentile of this set) and the drop-off threshold is this set's mean. The Primary rate "
+        "is therefore the cost of requiring all three scores, not an independent false-negative rate. PRICE mostly "
+        "reports an N-terminally truncated start, which lowers its exact-structure rate. Annotated CDS are longer and "
+        "better covered than smORFs: these rates are an upper bound on smORF sensitivity. Beige: RiboCode called no ORFs.",
         len(hdr), 6)
     write_header(ws, 3, hdr, 70)
     r = 4
@@ -264,8 +266,8 @@ def sheet_ribocode_2lib(wb, src, totals):
         "across a dataset's libraries; PRICE was run once per dataset on all libraries pooled (BH FDR <= 0.1). "
         "The rule tested here drops smORFs whose only caller support is a RiboCode call from a single library. "
         "RiboCode-only = called by RiboCode but not by PRICE. Kept = smORFs left after the rule. PRICE-supported = "
-        "smORFs called by PRICE (the worst case: every RiboCode-only call dropped). Catalog rows count unique smORFs "
-        "(pan_id) across all datasets, so they are not the sum of the dataset rows. The rule changes no score or "
+        "smORFs called by PRICE (the worst case: every RiboCode-only call dropped). The first row counts unique smORFs "
+        "(pan_id) across all datasets and is not the sum of the dataset rows. The rule changes no score or "
         "threshold (thresholds are fitted on annotated CDS). Percentages are of the Comprehensive or Primary total "
         "in the same row.", len(hdr), 5)
     write_header(ws, 3, hdr, 56)
@@ -277,13 +279,12 @@ def sheet_ribocode_2lib(wb, src, totals):
         put(ws, r, col, int(v), INT, bold=True)
     for col, num, den in [(7, "F", "C"), (9, "H", "C"), (14, "M", "J"), (16, "O", "J")]:
         put(ws, r, col, f"={num}{r}/{den}{r}", PCT, bold=True)
-    put(ws, r, 17, "Unique smORFs across datasets, recomputed from results/catalog/orfs.csv", wrap=True)
     r += 1
     notes = {
-        "muscle": "Riboseq_F_Qua_08 is the only RiboCode support for 1,462 of the 1,547 single-library Comprehensive smORFs",
-        "bat": "Rule not applicable (one library with RiboCode calls)",
-        "wat": "Rule not applicable (one library with RiboCode calls)",
-        "beige": "PRICE only: RiboCode produced no calls for either library",
+        "muscle": "1,462 of the 1,547 single-library RiboCode-only smORFs were called in library Riboseq_F_Qua_08",
+        "bat": "Rule not applicable: RiboCode called ORFs in one library only",
+        "wat": "Rule not applicable: RiboCode called ORFs in one library only",
+        "beige": "RiboCode called no ORFs in either library",
     }
     for _, x in rc.iterrows():
         put(ws, r, 1, DISPLAY[x.k])
@@ -314,10 +315,10 @@ def sheet_dataset_sharing(wb, src, problems):
         "Exact structure = one pan_id (same chromosome, strand and exon chain); its datasets are those where that "
         "structure is Primary. Stop codon = (chromosome, strand, outer edge of the stop codon); its datasets are those "
         "where any Primary smORF ends there. smORFs ending at one stop codon share a reading frame but can differ in "
-        "start codon or splicing, so a stop codon can merge a short protein with a longer one: the stop-codon level is "
-        "an upper bound on sharing. Brain, kidney and lung come from one study (GSE94982) and BAT, beige and WAT from "
-        "another (PRJNA812862). Datasets differ in library number (2-6) and Primary sensitivity, so single-dataset "
-        "calls partly reflect detection depth, not only tissue restriction.", len(hdr), 5)
+        "start codon or splicing, and one stop codon can join a short protein with a longer one: the stop-codon level "
+        "is an upper bound on sharing. Brain, kidney and lung come from one study (GSE94982) and BAT, beige and WAT from "
+        "another (PRJNA812862). Datasets differ in library number (2-6) and Primary sensitivity: single-dataset "
+        "calls reflect detection depth as well as tissue restriction.", len(hdr), 5)
     write_header(ws, 3, hdr, 56)
     lvl = sh.set_index("level")
     ex, st = lvl.loc["exact"], lvl.loc["stop"]
@@ -428,7 +429,7 @@ def sheet_sharing_pairs(wb, src, problems):
         "(at 'stop codon, any length' a stop counts for a dataset when a Primary ORF of any length ends there). "
         "Primary in this pair only = Primary in both datasets of the pair and in no other dataset. Jaccard index = "
         "shared / (A + B - shared). Same study = both datasets come from one study (GSE94982: brain, kidney, lung; "
-        "PRJNA812862: BAT, beige, WAT); such pairs share protocol and depth, which inflates their overlap. The "
+        "PRJNA812862: BAT, beige, WAT); such pairs share library protocol and depth, which can raise their overlap. The "
         "stop-codon levels are an upper bound on sharing.", len(hdr), 4)
     write_header(ws, 3, hdr, 42)
     LV = {"exact": "Exact structure", "stop": "Stop codon", "stop_anylen": "Stop codon, any length"}
