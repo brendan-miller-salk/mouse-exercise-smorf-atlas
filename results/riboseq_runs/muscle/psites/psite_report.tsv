@@ -1,0 +1,5 @@
+sample	status	start_codon_reads	dominant_length	kept_lengths	kept_offsets	kept_share	kept_frame0	start_peak_ratio	tis_like	reason
+Riboseq_F_Qua_05	PASS	978673	29	24,26,28,29,30,31	12,12,12,12,12,13	0.8935	0.7615	1.16	False	
+Riboseq_F_Qua_06	PASS	956773	29	26,28,29,30	12,12,12,12	0.8949	0.7806	1.16	False	
+Riboseq_F_Qua_07	PASS	656082	29	24,26,28,29,30	12,12,12,12,12	0.9101	0.7804	1.25	False	
+Riboseq_F_Qua_08	PASS	1882292	29	24,26,28,29,30,31	12,12,12,12,13,13	0.9067	0.7219	1.06	False	

@@ -1,0 +1,3 @@
+sample	fastq
+kidney_ribo_1	$FASTQ/kidney/fastq/kidney_ribo_1.fastq.gz
+kidney_ribo_2	$FASTQ/kidney/fastq/kidney_ribo_2.fastq.gz

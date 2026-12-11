@@ -1,0 +1,23 @@
+level	unit	n_units	n_single	pct_single	n_all_nine	n_combinations	median_datasets	note
+exact	pan_id	12180	8667	71.2	96.0	399.0	1.0	Primary smORF pan_ids; datasets where that exact structure is Primary
+stop	stop locus	9526	6033	63.3	107.0	419.0	1.0	loci of Primary smORFs; datasets where a Primary smORF ends there
+stop_anylen	stop locus	9526	5967	62.6	113.0	421.0	1.0	same loci; datasets where a Primary ORF of any length ends there
+exact_single	pan_id	8667	2079	24.0				stop_primary_elsewhere_smorf: shares stop with a smORF Primary in another dataset (B's 2,079)
+exact_single	pan_id	8667	2153	24.8				stop_primary_elsewhere_anylen: shares stop with an ORF (any length) Primary in another dataset 
+exact_single	pan_id	8667	4116	47.5				stop_comprehensive_elsewhere_anylen: shares stop with an ORF Comprehensive or Primary in another dataset (B's 4,044)
+exact_single	pan_id	8667	4044	46.7				stop_comprehensive_elsewhere_smorf: shares stop with a smORF Comprehensive or Primary in another dataset
+exact_single	pan_id	8667	1896	21.9				self_comprehensive_elsewhere: same pan_id is Comprehensive (not Primary) in another dataset (B's 1,896)
+exact_single	pan_id	8667	2365	27.3				self_called_elsewhere: same pan_id is a caller call (any orf_set, incl. excluded) in another dataset
+exact_single	pan_id	8667	4694	54.2				stop_called_elsewhere: stop locus has any caller call in another dataset
+stop_single	stop locus	6033	1827	30.3				single-dataset Primary-smORF stop loci with a Comprehensive-not-Primary ORF ending there in another dataset
+stop_single	stop locus	6033	2343	38.8				single-dataset Primary-smORF stop loci with any caller call ending there in another dataset
+exact_single	pan_id	8667	6588	76.0				exact-single pan_ids whose stop locus is also single-dataset (smORF loci)
+per_dataset	heart	3049	1155	37.9				exact: Primary smORF pan_ids in heart / single-dataset; stop-level single loci = 730 of 2626
+per_dataset	liver	1367	410	30.0				exact: Primary smORF pan_ids in liver / single-dataset; stop-level single loci = 259 of 1214
+per_dataset	muscle	2755	1230	44.6				exact: Primary smORF pan_ids in muscle / single-dataset; stop-level single loci = 762 of 2312
+per_dataset	brain	3575	1938	54.2				exact: Primary smORF pan_ids in brain / single-dataset; stop-level single loci = 1581 of 3223
+per_dataset	kidney	3464	1651	47.7				exact: Primary smORF pan_ids in kidney / single-dataset; stop-level single loci = 1234 of 3058
+per_dataset	lung	2955	1078	36.5				exact: Primary smORF pan_ids in lung / single-dataset; stop-level single loci = 751 of 2581
+per_dataset	beige	795	202	25.4				exact: Primary smORF pan_ids in beige / single-dataset; stop-level single loci = 126 of 795
+per_dataset	wat	1800	474	26.3				exact: Primary smORF pan_ids in wat / single-dataset; stop-level single loci = 289 of 1651
+per_dataset	bat	1973	529	26.8				exact: Primary smORF pan_ids in bat / single-dataset; stop-level single loci = 301 of 1750

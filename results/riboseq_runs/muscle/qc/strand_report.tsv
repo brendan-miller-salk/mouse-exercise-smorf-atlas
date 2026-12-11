@@ -1,0 +1,5 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+Riboseq_F_Qua_05	PASS	forward	21831203	245128	0.9889	
+Riboseq_F_Qua_06	PASS	forward	17429852	171612	0.9903	
+Riboseq_F_Qua_07	PASS	forward	20634960	145172	0.993	
+Riboseq_F_Qua_08	PASS	forward	34520026	229312	0.9934	

@@ -1,0 +1,10 @@
+tissue	tissue_label	n_libraries	cds_psites	unique_reads_only	flank
+heart	Heart	6	62743452.0	False	100
+muscle	Skeletal muscle	4	127471948.0	False	100
+liver	Liver	5	113561561.0	False	100
+brain	Brain	2	47756798.0	False	100
+kidney	Kidney	2	63517562.0	False	100
+lung	Lung	2	79915441.0	False	100
+bat	Brown adipocytes	2	50773925.0	False	100
+beige	Beige adipocytes	2	18331323.0	False	100
+wat	White adipocytes	2	60512485.0	False	100

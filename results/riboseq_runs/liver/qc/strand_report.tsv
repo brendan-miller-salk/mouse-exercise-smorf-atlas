@@ -1,0 +1,6 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+479-33	PASS	forward	57445747	45886	0.9992	
+479-35	PASS	forward	32396926	24732	0.9992	
+479-43	PASS	forward	22477451	48736	0.9978	
+479-45	PASS	forward	32819621	102645	0.9969	
+479-47	PASS	forward	34056804	66963	0.998	

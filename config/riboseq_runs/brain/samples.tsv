@@ -1,0 +1,3 @@
+sample	fastq
+brain_ribo_1	$FASTQ/brain/fastq/brain_ribo_1.fastq.gz
+brain_ribo_2	$FASTQ/brain/fastq/brain_ribo_2.fastq.gz

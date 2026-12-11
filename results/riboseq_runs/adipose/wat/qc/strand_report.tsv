@@ -1,0 +1,3 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+WAT_RPF1	PASS	forward	46640830	39148	0.9992	
+WAT_RPF2	PASS	forward	17694852	73896	0.9958	

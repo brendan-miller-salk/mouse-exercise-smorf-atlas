@@ -1,0 +1,3 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+kidney_ribo_1	PASS	forward	34049977	92876	0.9973	
+kidney_ribo_2	PASS	forward	27676348	398200	0.9858	

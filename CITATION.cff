@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this code or the catalog, please cite the paper below and this repository."
+title: "mouse-exercise-smorf-atlas: analysis code and results for 'A multi-tissue smORF catalog of exercise responsiveness'"
+type: software
+authors:
+  - family-names: Miller
+    given-names: Brendan
+    affiliation: Salk Institute for Biological Studies
+repository-code: https://github.com/brendan-miller-salk/mouse-exercise-smorf-atlas
+url: https://huggingface.co/spaces/brmiller/mouse-exercise-smorf-atlas
+license: MIT
+version: 1.0.0
+date-released: 2026-12-01
+preferred-citation:
+  type: article
+  title: "A multi-tissue smORF catalog of exercise responsiveness"
+  authors:   # the first two authors contributed equally
+    - family-names: "Miller"
+      given-names: "Brendan"
+    - family-names: "Pai"
+      given-names: "Victor"
+    - family-names: "Vieira de Souza"
+      given-names: "Eduardo"
+    - family-names: "Powale"
+      given-names: "Krushali"
+    - family-names: "Maier"
+      given-names: "Geraldine"
+    - family-names: "Giraldez"
+      given-names: "Servando"
+    - family-names: "Ramasamy"
+      given-names: "Ramesh"
+    - family-names: "Deota"
+      given-names: "Shaunak"
+    - family-names: "van Rosmalen"
+      given-names: "Laura"
+    - family-names: "Le"
+      given-names: "Hiep"
+    - family-names: "O'Shea"
+      given-names: "Clodagh C."
+    - family-names: "Panda"
+      given-names: "Satchidananda"
+    - family-names: "Saghatelian"
+      given-names: "Alan"
+  journal: Cell Reports
+  year: 2026
+  notes: "DOI to be added on publication"

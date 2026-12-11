@@ -1,0 +1,161 @@
+# ORF-calling workflow run config: brain.
+# Run with the deposited ORF-calling workflow (config/README.md).
+# Relative paths resolve against this folder.
+
+samplesheet: samples.tsv   # sample, fastq (tab-separated; single-end, gzipped)
+orf_gtf: null              # null: call ORFs from the Ribo-seq
+outdir: results
+
+# --- References --------------------------------------------------------------
+# Ensembl 110 (= GENCODE vM33), GRCm39, chr-prefixed. Ensembl, not GENCODE: ORF typing reads its
+# five_prime_utr and gene_biotype fields.
+genome: $REFS/GRCm39.primary_assembly.genome.fa
+gtf: $REFS/ensembl110.GRCm39.chr.gtf
+# StringTie transcripts from the bulk RNA-seq, added to the annotation by gffcompare class code
+# (class x, exonic overlap on the opposite strand, is left out). RiboCode gets fewer classes: k, m and n repeat
+# annotated intron chains, and its reads would multi-map.
+novel_gtf: $REPO/results/novel_transcripts/ms_stringtie_novel.gtf
+novel_class_codes: [u, i, j, k, o, m, n]
+ribocode_novel_class_codes: [u, i, j, o]
+ribocode_annotation: canonical   # RiboCode sees one transcript per gene; PRICE sees every isoform
+index_dir: results/index         # STAR, PRICE and SortMeRNA indexes
+
+# --- Preprocessing -----------------------------------------------------------
+adapter: auto   # 3' adapter, detected per library by Trim Galore
+adapter_min_fraction: 0.5   # a library fails if fewer of its first 1M reads carry the adapter
+min_read_length: 20
+sortmerna_dbs:              # rRNA removal
+  - rfam-5.8s-database-id98
+  - rfam-5s-database-id98
+  - silva-arc-16s-id95
+  - silva-arc-23s-id98
+  - silva-bac-16s-id90
+  - silva-bac-23s-id98
+  - silva-euk-18s-id95
+  - silva-euk-28s-id98
+
+# --- Alignment ---------------------------------------------------------------
+star_extra_args: "--outFilterMismatchNmax 3 --outFilterMatchNmin 20"
+
+# --- P-sites -----------------------------------------------------------------
+# plastid fits a P-site offset per read length. A length is kept if it holds >= psite_min_share of
+# start-codon reads, its offset is in psite_offset_range and >= psite_min_frame0 of its P-sites are
+# in frame. A library fails with too few start-codon reads or kept lengths below psite_min_kept_share
+# of its start-codon reads: fail stops the run, warn scores the library on its kept lengths.
+psite_min_length: 20
+psite_max_length: 50
+psite_default_offset: 12
+psite_check: fail
+psite_min_share: 0.015
+psite_min_frame0: 0.45
+psite_offset_range: [10, 16]
+psite_min_start_reads: 20000
+psite_min_kept_share: 0.5
+
+# --- Strandedness ------------------------------------------------------------
+# Each library needs >= 90% of its uniquely mapped CDS reads on the sense strand.
+strand_check: fail
+strand_min_sense: 0.9
+strand_min_assigned: 100000   # CDS reads needed to judge
+
+# --- Counting ----------------------------------------------------------------
+# counts.tsv: uniquely mapped reads on annotated CDS, and on the parts of Unreviewed smORFs that no CDS
+# reaches. Each CDS is first widened by 5' and 3' flanks fitted from read spill-over past its start and stop.
+counting_flank_nt: auto              # auto: fitted per dataset; an integer fixes both flanks
+counting_flank_excess_frac: 0.05
+counting_flank_baseline: [40, 100]
+
+# --- Tools -------------------------------------------------------------------
+tools:
+  callers: [price, ribocode]
+  annotators: [annotator, shortstop, blastoff]   # ORF typing, ShortStop, UniProt matching
+  counters:   [featurecounts]
+  visualizers: [frame_tracks]                    # P-site bigWigs per frame
+  conservation: [diamond]
+
+# --- UniProt matching --------------------------------------------------------
+blastoff_fasta: $REFS/uniprot_UP000000589_2026_03/uniprot_mouse.fasta
+blastoff_short_aa: 30        # proteins up to this length use blastp-short
+blastoff_min_pident: 95      # % identity for near-identical, truncated and internal matches
+blastoff_slack_aa: 2         # aa tolerated at each alignment end
+blastoff_min_shared_aa: 10   # shortest alignment for any match short of identical
+
+# --- Conservation ------------------------------------------------------------
+# DIAMOND search of each ORF protein against each species' Ensembl 110 cDNA and ncRNA.
+diamond_species:
+  human:     $REFS/ensembl110_conservation/human.cdna_ncrna.fa.gz
+  rat:       $REFS/ensembl110_conservation/rat.cdna_ncrna.fa.gz
+  cow:       $REFS/ensembl110_conservation/cow.cdna_ncrna.fa.gz
+  chicken:   $REFS/ensembl110_conservation/chicken.cdna_ncrna.fa.gz
+  zebrafish: $REFS/ensembl110_conservation/zebrafish.cdna_ncrna.fa.gz
+diamond_orthologs:
+  human:     $REFS/ensembl110_conservation/human.orthologs.tsv
+  rat:       $REFS/ensembl110_conservation/rat.orthologs.tsv
+  cow:       $REFS/ensembl110_conservation/cow.orthologs.tsv
+  chicken:   $REFS/ensembl110_conservation/chicken.orthologs.tsv
+  zebrafish: $REFS/ensembl110_conservation/zebrafish.orthologs.tsv
+diamond_evalue: 1e-3
+diamond_min_cov: 0.5
+diamond_search_bits: 30
+
+# --- Catalogue ---------------------------------------------------------------
+smorf_max_aa: 150         # smORF = up to 150 aa (a flag, not a filter)
+catalogue_merge: exact    # each distinct ORF structure is one row, credited to every caller that found it
+orf_collapse: false       # no merging of similar proteins across loci
+orf_min_callers: 1
+orf_min_samples: 1
+price_max_fdr: 0.1        # PRICE calls kept at Benjamini-Hochberg FDR <= 0.1
+price_max_p: null
+ribocode_max_p: null      # RiboCode's own cut-off applies (p <= 0.05)
+
+# --- Scoring -----------------------------------------------------------------
+# Every ORF is scored on PIF, uniformity and drop-off. Thresholds are fitted per dataset on its
+# annotated CDS; Primary = passes all three.
+extend_stop: auto                 # include the stop codon in ORFs that exclude it
+dedup: true                       # one structure called in several samples counts once
+threshold_tail: lower             # PIF, uniformity: the score 95% of annotated CDS exceed; drop-off: the CDS mean
+threshold_percentile: 0.95
+threshold_method: empirical
+calibration_min_psites: 100       # CDS used to fit thresholds need >= 100 P-sites
+uniformity_zero_codons: ignore    # uniformity counts covered codons only
+require: [pif, uniformity, dropoff]
+# Evidence rules. An ORF that fails one is excluded from Comprehensive and Primary.
+unshared_evidence: drop           # sequence that no annotated CDS covers needs in-frame P-sites:
+unshared_min_inframe_psites: 5    # at least this many
+unshared_frame: aware             # sequence a CDS covers only in another frame counts as the ORF's own
+exclude_types: [Trunc-Iso]        # no sequence of their own
+unique_evidence_types: [psORF]    # pseudogene ORFs need in-frame P-sites from uniquely mapped reads:
+unique_min_inframe_psites: 5      # at least this many,
+unique_min_positions: 3           # on at least this many codons
+require_unshared_sequence: true   # an ORF entirely inside annotated CDS is excluded unless its protein is a Swiss-Prot sequence
+trembl_identical_exempt: true     # or exactly a TrEMBL sequence (these also skip the RPKM rule)
+exclude_chroms: [chrM]            # the callers use the nuclear genetic code
+min_unique_rpkm: 5                # Unreviewed smORFs need pooled RPKM > 5 from unique reads outside the flanked CDS
+cds_median_fdr: 0.05              # above_cds_median flag: in-frame density above the dataset's median CDS (BH FDR)
+pass_all_qc: warn                 # report on the thresholds and the Primary fraction; warn: log only
+min_ppm: null                     # no P-sites-per-million rule (ppm is still reported)
+
+# --- Links -------------------------------------------------------------------
+ucsc_genome: mm39
+ucsc_session: null   # the runs linked a private saved session; the shipped tables link the public track hub
+ucsc_pad: 50                        # bp shown either side of the ORF
+
+# --- Containers --------------------------------------------------------------
+# Tool images and versions.
+containers:
+  trimgalore: docker://community.wave.seqera.io/library/trim-galore:2.3.0--6a38a479b4972363
+  sortmerna:  docker://community.wave.seqera.io/library/sortmerna:4.3.7--b730cad73fc42b8e
+  star:       docker://community.wave.seqera.io/library/htslib_samtools_star_gawk:ae438e9a604351a4
+  gedi_index: docker://community.wave.seqera.io/library/gedi_indexgenome:cfca16738f306c86
+  gedi_price: docker://community.wave.seqera.io/library/gedi_price:2392624d5f803049
+  ribocode:   docker://community.wave.seqera.io/library/ribocode:1.2.15--5530b252f5433a62
+  plastid:    docker://quay.io/biocontainers/plastid:0.6.1--py39had3e4b6_2
+  gffcompare: docker://quay.io/biocontainers/gffcompare:0.12.6--h9f5acd7_0
+  agat:       docker://quay.io/biocontainers/agat:1.6.1--pl5321hdfd78af_1
+  gffread:    docker://quay.io/biocontainers/gffread:0.12.7--hdcf5f25_4
+  subread:    docker://quay.io/biocontainers/subread:2.0.8--h577a1d6_0
+  bedtools:   docker://quay.io/biocontainers/bedtools:2.31.1--hf5e1c6e_0
+  seqkit:     docker://community.wave.seqera.io/library/seqkit:2.13.0--05c0a96bf9fb2751
+  mmseqs2:    docker://community.wave.seqera.io/library/mmseqs2:18.8cc5c--af05c9a98d9f6139
+  blast:      docker://quay.io/biocontainers/blast:2.14.1--pl5321h6f7f691_0
+  diamond:    docker://quay.io/biocontainers/diamond:2.2.8--he361c42_0

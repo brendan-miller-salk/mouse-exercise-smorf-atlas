@@ -1,0 +1,10 @@
+# Pinned: the stylesheet targets Streamlit's internal data-testids, which can
+# change between releases. Upgrade deliberately and re-check the entry-page
+# section picker, the quick-start strip and the sidebar after doing so.
+streamlit==1.49.1
+pandas>=2.0
+numpy>=1.24
+plotly>=5.17
+pyarrow>=14
+huggingface_hub>=0.32
+hf_xet>=1.0

@@ -1,0 +1,3 @@
+sample	fastq
+lung_ribo_1	$FASTQ/lung/fastq/lung_ribo_1.fastq.gz
+lung_ribo_2	$FASTQ/lung/fastq/lung_ribo_2.fastq.gz

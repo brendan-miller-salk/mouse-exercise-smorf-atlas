@@ -1,0 +1,7 @@
+table,csv,xlsx,rows,cols,sha256_12,built
+S1,Table_S1_smORF_catalog.csv,Table_S1_smORF_catalog.xlsx,50464,29,b7fa388716b5,2026-12-04 12:54
+S2,,Table_S2_datasets_and_thresholds.xlsx,38,31,,2026-12-04 12:54
+S3,,Table_S3_criteria_sensitivity_and_sharing.xlsx,137,30,,2026-12-04 12:54
+S4,Table_S4_tissue_specificity_clusters.csv,Table_S4_tissue_specificity_clusters.xlsx,8089,35,d1c7bde804ad,2026-12-04 12:54
+S5,Table_S5_exercise_differential_expression.csv,Table_S5_exercise_differential_expression.xlsx,93708,12,1d1dd78adc5c,2026-12-04 12:54
+S6,Table_S6_plasma_riboseq_overlap_peptides.csv; Table_S6_plasma_riboseq_overlap_short_orfs.csv,Table_S6_plasma_riboseq_overlap.xlsx,141,6,27b1f43f87f8,2026-12-04 12:54

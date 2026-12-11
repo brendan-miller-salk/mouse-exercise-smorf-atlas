@@ -1,0 +1,6 @@
+sample	status	start_codon_reads	dominant_length	kept_lengths	kept_offsets	kept_share	kept_frame0	start_peak_ratio	tis_like	reason
+479-33	FAIL	13217403	28	29,31	12,13	0.2727	0.8604	0.57	False	dominant length 28 not kept (offset 49 outside 10-16; frame0<0.45); kept lengths hold 0.27 of reads < 0.5
+479-35	FAIL	4844894	28	29,30,31	12,12,13	0.4036	0.754	0.24	False	dominant length 28 not kept (offset 49 outside 10-16; frame0<0.45); kept lengths hold 0.40 of reads < 0.5
+479-43	FAIL	4105673	25	28,29,31	11,12,13	0.266	0.6933	1.92	False	dominant length 25 not kept (offset 47 outside 10-16; frame0<0.45); kept lengths hold 0.27 of reads < 0.5
+479-45	FAIL	3961589	29	29,30	12,13	0.2967	0.4831	1.1	False	kept lengths hold 0.30 of reads < 0.5
+479-47	FAIL	3515590	29	29,30	12,13	0.2998	0.7012	0.66	False	kept lengths hold 0.30 of reads < 0.5

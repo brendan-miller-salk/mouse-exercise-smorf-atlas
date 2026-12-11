@@ -1,0 +1,6 @@
+sample	fastq
+479-33	$FASTQ/liver/fastq/479-33_S29_R1_001.fastq.gz
+479-35	$FASTQ/liver/fastq/479-35_S30_R1_001.fastq.gz
+479-43	$FASTQ/liver/fastq/479-43_S4_R1_001.fastq.gz
+479-45	$FASTQ/liver/fastq/479-45_S5_R1_001.fastq.gz
+479-47	$FASTQ/liver/fastq/479-47_S6_R1_001.fastq.gz

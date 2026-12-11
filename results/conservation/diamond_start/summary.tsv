@@ -1,0 +1,35 @@
+species	conserved	residue 1 aligned	ATG where aligned	ATG at residue 1 (incl. extrapolated)	group	split	general_smorf_type	route	same start	starts upstream	starts downstream	no ATG, transcript 5' end open	no ATG before a stop	stop inside match	n
+rat	5824.0	4,124/5,824 (71%)	3,903/4,124 (95%)	3,927/5,824 (67%)	Unreviewed	species									
+human	4000.0	2,736/4,000 (68%)	2,591/2,736 (95%)	2,624/4,000 (66%)	Unreviewed	species									
+cow	3032.0	1,924/3,032 (63%)	1,829/1,924 (95%)	1,858/3,032 (61%)	Unreviewed	species									
+chicken	1749.0	963/1,749 (55%)	895/963 (93%)	932/1,749 (53%)	Unreviewed	species									
+zebrafish	1426.0	732/1,426 (51%)	666/732 (91%)	696/1,426 (49%)	Unreviewed	species									
+rat	1170.0	1,046/1,170 (89%)	1,034/1,046 (99%)	1,037/1,170 (89%)	Reviewed	species									
+human	1180.0	1,072/1,180 (91%)	1,062/1,072 (99%)	1,074/1,180 (91%)	Reviewed	species									
+cow	1155.0	1,019/1,155 (88%)	1,009/1,019 (99%)	1,024/1,155 (89%)	Reviewed	species									
+chicken	1009.0	641/1,009 (64%)	625/641 (98%)	647/1,009 (64%)	Reviewed	species									
+zebrafish	1005.0	641/1,005 (64%)	620/641 (97%)	637/1,005 (63%)	Reviewed	species									
+	1134.0	969/1,134 (85%)	941/969 (97%)	953/1,134 (84%)	Unreviewed human	general_smorf_type	TrEMBL								
+	257.0	164/257 (64%)	142/164 (87%)	145/257 (56%)	Unreviewed human	general_smorf_type	Non-coding								
+	1845.0	1,120/1,845 (61%)	1,051/1,120 (94%)	1,063/1,845 (58%)	Unreviewed human	general_smorf_type	Upstream								
+	221.0	145/221 (66%)	139/145 (96%)	141/221 (64%)	Unreviewed human	general_smorf_type	Internal								
+	169.0	85/169 (50%)	73/85 (86%)	74/169 (44%)	Unreviewed human	general_smorf_type	Downstream								
+	374.0	253/374 (68%)	245/253 (97%)	248/374 (66%)	Unreviewed human	general_smorf_type	Isoform								
+	3256.0	2,236/3,256 (69%)	2,126/2,236 (95%)	2,150/3,256 (66%)	Unreviewed human	route		in host ortholog							
+	744.0	500/744 (67%)	465/500 (93%)	474/744 (64%)	Unreviewed human	route		elsewhere							
+rat					Unreviewed	start class (%)			54.0	14.0	12.0	4.0	6.0	10.0	5824.0
+human					Unreviewed	start class (%)			51.0	16.0	13.0	2.0	5.0	14.0	4000.0
+cow					Unreviewed	start class (%)			47.0	22.0	14.0	3.0	4.0	10.0	3032.0
+chicken					Unreviewed	start class (%)			36.0	37.0	16.0	1.0	2.0	8.0	1749.0
+zebrafish					Unreviewed	start class (%)			34.0	36.0	21.0	0.0	1.0	7.0	1426.0
+rat					Reviewed	start class (%)			76.0	17.0	6.0	0.0	1.0	1.0	1170.0
+human					Reviewed	start class (%)			83.0	11.0	4.0	0.0	0.0	2.0	1180.0
+cow					Reviewed	start class (%)			77.0	16.0	5.0	0.0	0.0	2.0	1155.0
+chicken					Reviewed	start class (%)			52.0	31.0	16.0	0.0	0.0	1.0	1009.0
+zebrafish					Reviewed	start class (%)			58.0	24.0	18.0	0.0	0.0	1.0	1005.0
+					Unreviewed human	start class by type (%)	Downstream		21.0	17.0	18.0	0.0	9.0	35.0	169.0
+					Unreviewed human	start class by type (%)	Internal		48.0	22.0	14.0	2.0	6.0	9.0	221.0
+					Unreviewed human	start class by type (%)	Isoform		49.0	26.0	15.0	1.0	1.0	8.0	374.0
+					Unreviewed human	start class by type (%)	Non-coding		28.0	42.0	11.0	1.0	4.0	14.0	257.0
+					Unreviewed human	start class by type (%)	TrEMBL		68.0	17.0	8.0	0.0	0.0	6.0	1134.0
+					Unreviewed human	start class by type (%)	Upstream		46.0	8.0	15.0	4.0	7.0	19.0	1845.0

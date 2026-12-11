@@ -1,0 +1,3 @@
+sample	status	start_codon_reads	dominant_length	kept_lengths	kept_offsets	kept_share	kept_frame0	start_peak_ratio	tis_like	reason
+kidney_ribo_1	PASS	1373495	30	27,29,30,31	10,12,12,13	0.8719	0.6848	3.31	False	
+kidney_ribo_2	PASS	1222309	30	27,29,30,31	10,12,12,13	0.8487	0.6829	2.92	False	

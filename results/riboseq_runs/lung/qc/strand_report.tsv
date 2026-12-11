@@ -1,0 +1,3 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+lung_ribo_1	PASS	forward	19782051	68807	0.9965	
+lung_ribo_2	PASS	forward	50788075	130627	0.9974	

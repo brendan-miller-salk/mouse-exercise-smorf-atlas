@@ -1,0 +1,21 @@
+tissue	slot	role	pan_id	smorf_type	host_gene_name	aa_length	ppm	pif	uniformity	dropoff	failed	primary_in	codon_cov	inframe_share
+muscle	pif	fail	pan_118010	uORF	Mlec	15	18.9709	0.355	0.643	1.0	pif	brain,lung,wat	0.6875	0.3546511627906977
+muscle	pif	pass	pan_081892	uORF	Ptpa	16	18.72	0.686	0.692	1.0		heart,muscle,kidney,lung	0.7058823529411765	0.6857670979667283
+muscle	uniformity	fail	pan_125984	lncRNA	2310040G24Rik	98	16.4828	0.555	0.6	1.0	uniformity		0.5757575757575758	0.555155010814708
+muscle	uniformity	pass	pan_125983	lncRNA	2310040G24Rik	90	14.2278	0.685	0.767	1.0		muscle	0.5604395604395604	0.68468877782826
+muscle	dropoff	fail	pan_063416	uORF	Tmem204	24	9.2943	0.792	0.8	0.0	dropoff		0.52	0.7924050632911392
+muscle	dropoff	pass	pan_074188	uORF	Yif1a	25	9.2309	0.787	0.812	1.0		heart,muscle,kidney	0.5769230769230769	0.7867647058823529
+muscle	dropoff n/a	fail	pan_163925	uORF	Morf4l2	33	19.6024	0.93	0.765		dropoff n/a	heart,liver,bat	0.4117647058823529	0.9302736098852602
+muscle	dropoff n/a	pass	pan_123062	uORF	Bpgm	33	20.6924	0.856	0.88	1.0		heart,liver,muscle,kidney,bat	0.6764705882352942	0.8561872909698995
+muscle	pif, uniformity, dropoff	fail	pan_153593	uORF	Cryab	57	11.4505	0.2	0.436	0.26	pif, uniformity, dropoff		0.5	0.20017714791851196
+muscle	pif, uniformity, dropoff	pass	pan_066278	uORF	Tnfrsf21	48	11.4408	0.707	0.794	1.0		heart,muscle,kidney	0.6530612244897959	0.7072402938090242
+brain	pif	fail	pan_041762	uORF	Mef2c	112	8.646	0.21	0.69	1.0	pif		0.20353982300884957	0.20989505247376314
+brain	pif	pass	pan_051984	uORF	Slc45a4	88	8.229	0.79	0.825	1.0		muscle,brain,kidney,lung,wat,bat	0.38202247191011235	0.7900000000000001
+brain	uniformity	fail	pan_127355	dORF	Brk1	24	8.3199	0.725	0.571	1.0	uniformity	kidney	0.4	0.7253521126760561
+brain	uniformity	pass	pan_094049	dORF	Smim43	25	11.1548	0.808	0.85	1.0		brain	0.6538461538461539	0.8080808080808081
+brain	dropoff	fail	pan_003954	intergenic		15	8.514	0.892	1.0	0.0	dropoff	heart,muscle,kidney,lung,wat	0.375	0.8924731182795698
+brain	dropoff	pass	pan_055204	intergenic		12	10.7041	0.821	0.875	1.0		muscle,brain,kidney,lung	0.6153846153846154	0.8210526315789474
+brain	dropoff n/a	fail	pan_069219	lncRNA	Gm1976	65	17.1555	0.75	0.784		dropoff n/a		0.48484848484848486	0.7503234152652004
+brain	dropoff n/a	pass	pan_001693	lncRNA	Pantr1	65	19.9519	0.673	0.717	1.0		brain,kidney	0.6666666666666666	0.6729699666295884
+brain	pif, uniformity, dropoff	fail	pan_121361	uORF	Bud31	31	11.535	0.302	0.375	0.056	pif, uniformity, dropoff		0.375	0.30158730158730157
+brain	pif, uniformity, dropoff	pass	pan_063033	uORF	Tbc1d24	33	10.9427	0.705	0.714	1.0		heart,brain,kidney,lung	0.5294117647058824	0.7047244094488189

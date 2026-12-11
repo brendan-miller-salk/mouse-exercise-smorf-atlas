@@ -1,0 +1,2 @@
+n_cds_used	tail	percentile	min_psites	method	pif	pif_mu	pif_sigma	pif_median	uniformity	uniformity_mu	uniformity_sigma	uniformity_median	dropoff	dropoff_mu	dropoff_sigma	n_cds_dropoff	cds_median_density_unique	inframe_cds_psites_unique	n_cds_density	cds_codon_nb_alpha
+11636	lower	0.95	100.0	empirical	0.7800773425583917	0.8620896143859477	0.06055694991559984	0.8737352902716844	0.8090909090909091	0.893236637164393	0.05616454078109914	0.9	0.992131500407689	0.992131500407689	0.06637184849971747	9639	0.03283105711049449	37792968.0	11636	3.88104300677187

@@ -1,0 +1,10 @@
+# R environment for code/analysis/deseq_quad.R and deseq_tissues.R (R 4.4.3 and DESeq2 1.46.0 in the paper; sva is loaded only by the optional surrogate-variable analysis, not used in the paper).
+#   conda env create -f code/analysis/deseq2.yml && conda activate smorf-deseq2
+name: smorf-deseq2
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.4
+  - bioconductor-deseq2=1.46
+  - bioconductor-sva=3.54
+  - bioconductor-biocparallel
+  - r-data.table

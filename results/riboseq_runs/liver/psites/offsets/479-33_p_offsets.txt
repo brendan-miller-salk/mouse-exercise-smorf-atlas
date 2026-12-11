@@ -1,0 +1,62 @@
+## date = '2026-11-20 14:33:17.159875'
+## execstr = '/usr/local/bin/psite results_rerun/index/plastid/reference.canonical_rois.txt results_rerun/psites/offsets/479-33 --count_files results_rerun/align/479-33.genome.sorted.bam --min_length 20 --max_length 50 --default 12 --require_upstream --aggregate'
+## args = {  
+##          'aggregate'        : True,,
+##          'cmap'             : None,,
+##          'constrain'        : None,,
+##          'count_files'      : ['results_rerun/align/479-33.genome.sorted.bam'],,
+##          'countfile_format' : 'BAM',,
+##          'default'          : 12,,
+##          'dpi'              : 150,,
+##          'figformat'        : 'png',,
+##          'figsize'          : None,,
+##          'keep'             : False,,
+##          'mapping'          : 'fiveprime',,
+##          'max_length'       : 50,,
+##          'min_counts'       : 10,,
+##          'min_length'       : 20,,
+##          'nibble'           : 0,,
+##          'norm_region'      : None,,
+##          'normalize_over'   : None,,
+##          'offset'           : 0,,
+##          'outbase'          : 'results_rerun/psites/offsets/479-33',,
+##          'require_upstream' : True,,
+##          'roi_file'         : 'results_rerun/index/plastid/reference.canonical_rois.txt',,
+##          'stylesheet'       : None,,
+##          'sum'              : None,,
+##          'title'            : None,,
+##          'warnlevel'        : 0,
+##        }
+length	p_offset
+20	47
+21	48
+22	49
+23	47
+24	47
+25	47
+26	49
+27	49
+28	49
+29	12
+30	45
+31	13
+32	14
+33	15
+34	12
+35	18
+36	12
+37	50
+38	12
+39	12
+40	12
+41	12
+42	12
+43	12
+44	12
+45	12
+46	12
+47	12
+48	12
+49	12
+50	12
+default	12

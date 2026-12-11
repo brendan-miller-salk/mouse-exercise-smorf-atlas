@@ -1,0 +1,7 @@
+sample	status	start_codon_reads	dominant_length	kept_lengths	kept_offsets	kept_share	kept_frame0	start_peak_ratio	tis_like	reason
+mm_heart_001_B_Ri	FAIL	489479	28	28,29	12,12	0.4452	0.8988	2.46	False	kept lengths hold 0.45 of reads < 0.5
+mm_heart_002_B_Ri	PASS	790454	28	27,28,29	11,12,12	0.7181	0.8568	1.29	False	
+mm_heart_003_B_Ri	PASS	792782	28	27,28,29,30	12,12,12,12	0.7978	0.8244	1.35	False	
+mm_heart_004_S_Ri	PASS	354313	28	27,28,29	12,12,12	0.8972	0.8014	0.95	False	
+mm_heart_005_S_Ri	PASS	583429	28	28,29	12,12	0.5536	0.9382	1.59	False	
+mm_heart_006_S_Ri	PASS	574503	28	28,29	12,12	0.7162	0.8594	1.06	False	

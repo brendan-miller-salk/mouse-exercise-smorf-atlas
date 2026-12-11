@@ -1,0 +1,7 @@
+sample	fastq
+mm_heart_001_B_Ri	$FASTQ/heart/fastq/mm_heart_001_B_Ri.fastq.gz
+mm_heart_002_B_Ri	$FASTQ/heart/fastq/mm_heart_002_B_Ri.fastq.gz
+mm_heart_003_B_Ri	$FASTQ/heart/fastq/mm_heart_003_B_Ri.fastq.gz
+mm_heart_004_S_Ri	$FASTQ/heart/fastq/mm_heart_004_S_Ri.fastq.gz
+mm_heart_005_S_Ri	$FASTQ/heart/fastq/mm_heart_005_S_Ri.fastq.gz
+mm_heart_006_S_Ri	$FASTQ/heart/fastq/mm_heart_006_S_Ri.fastq.gz

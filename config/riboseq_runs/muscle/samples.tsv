@@ -1,0 +1,5 @@
+sample	fastq
+Riboseq_F_Qua_05	$FASTQ/muscle/fastq/Riboseq_F_Qua_05_S5_R1_001.fastq.gz
+Riboseq_F_Qua_06	$FASTQ/muscle/fastq/Riboseq_F_Qua_06_S6_R1_001.fastq.gz
+Riboseq_F_Qua_07	$FASTQ/muscle/fastq/Riboseq_F_Qua_07_S7_R1_001.fastq.gz
+Riboseq_F_Qua_08	$FASTQ/muscle/fastq/Riboseq_F_Qua_08_S8_R1_001.fastq.gz

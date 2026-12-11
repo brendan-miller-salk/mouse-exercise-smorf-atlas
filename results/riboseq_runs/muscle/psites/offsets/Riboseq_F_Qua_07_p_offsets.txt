@@ -1,0 +1,62 @@
+## date = '2026-11-20 14:49:35.444303'
+## execstr = '/usr/local/bin/psite results_rerun/index/plastid/reference.canonical_rois.txt results_rerun/psites/offsets/Riboseq_F_Qua_07 --count_files results_rerun/align/Riboseq_F_Qua_07.genome.sorted.bam --min_length 20 --max_length 50 --default 12 --require_upstream --aggregate'
+## args = {  
+##          'aggregate'        : True,,
+##          'cmap'             : None,,
+##          'constrain'        : None,,
+##          'count_files'      : ['results_rerun/align/Riboseq_F_Qua_07.genome.sorted.bam'],,
+##          'countfile_format' : 'BAM',,
+##          'default'          : 12,,
+##          'dpi'              : 150,,
+##          'figformat'        : 'png',,
+##          'figsize'          : None,,
+##          'keep'             : False,,
+##          'mapping'          : 'fiveprime',,
+##          'max_length'       : 50,,
+##          'min_counts'       : 10,,
+##          'min_length'       : 20,,
+##          'nibble'           : 0,,
+##          'norm_region'      : None,,
+##          'normalize_over'   : None,,
+##          'offset'           : 0,,
+##          'outbase'          : 'results_rerun/psites/offsets/Riboseq_F_Qua_07',,
+##          'require_upstream' : True,,
+##          'roi_file'         : 'results_rerun/index/plastid/reference.canonical_rois.txt',,
+##          'stylesheet'       : None,,
+##          'sum'              : None,,
+##          'title'            : None,,
+##          'warnlevel'        : 0,
+##        }
+length	p_offset
+20	4
+21	4
+22	12
+23	11
+24	12
+25	12
+26	12
+27	12
+28	12
+29	12
+30	12
+31	12
+32	3
+33	7
+34	23
+35	26
+36	14
+37	12
+38	8
+39	12
+40	12
+41	12
+42	12
+43	12
+44	12
+45	12
+46	12
+47	12
+48	12
+49	12
+50	12
+default	12

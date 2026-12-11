@@ -1,0 +1,29 @@
+run	library	used	source	accession	fastq	note
+heart	mm_heart_001_B_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367792	heart/fastq/mm_heart_001_B_Ri.fastq.gz	block 4 of the ENA file (see config/riboseq_runs/heart/README_split_fastq.md); left ventricle, male
+heart	mm_heart_002_B_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367792	heart/fastq/mm_heart_002_B_Ri.fastq.gz	block 5
+heart	mm_heart_003_B_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367792	heart/fastq/mm_heart_003_B_Ri.fastq.gz	block 6
+heart	mm_heart_004_S_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367796	heart/fastq/mm_heart_004_S_Ri.fastq.gz	block 4
+heart	mm_heart_005_S_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367796	heart/fastq/mm_heart_005_S_Ri.fastq.gz	block 5
+heart	mm_heart_006_S_Ri	yes	van Heesch et al. 2019, ENA PRJEB29208 (ERP111489)	ERR3367796	heart/fastq/mm_heart_006_S_Ri.fastq.gz	block 6
+muscle	Riboseq_F_Qua_05	yes	this study (quadriceps, female)	GEO GSE338210	muscle/fastq/Riboseq_F_Qua_05_S5_R1_001.fastq.gz	
+muscle	Riboseq_F_Qua_06	yes	this study (quadriceps, female)	GEO GSE338210	muscle/fastq/Riboseq_F_Qua_06_S6_R1_001.fastq.gz	
+muscle	Riboseq_F_Qua_07	yes	this study (quadriceps, female)	GEO GSE338210	muscle/fastq/Riboseq_F_Qua_07_S7_R1_001.fastq.gz	
+muscle	Riboseq_F_Qua_08	yes	this study (quadriceps, female)	GEO GSE338210	muscle/fastq/Riboseq_F_Qua_08_S8_R1_001.fastq.gz	
+liver	479-33	yes	this study (liver)	GEO GSE338210	liver/fastq/479-33_S29_R1_001.fastq.gz	
+liver	479-35	yes	this study (liver)	GEO GSE338210	liver/fastq/479-35_S30_R1_001.fastq.gz	
+liver	479-43	yes	this study (liver)	GEO GSE338210	liver/fastq/479-43_S4_R1_001.fastq.gz	
+liver	479-45	yes	this study (liver)	GEO GSE338210	liver/fastq/479-45_S5_R1_001.fastq.gz	RiboCode's own periodicity test (metaplots) passed no read length, so RiboCode was not run on this library; it contributes to PRICE calls and to scoring (STAR Methods)
+liver	479-47	yes	this study (liver)	GEO GSE338210	liver/fastq/479-47_S6_R1_001.fastq.gz	
+liver	479-31	no	this study (liver)	GEO GSE338210	liver/fastq/479-31_S28_R1_001.fastq.gz	sequenced, excluded: no read length passed the P-site check (Table S2)
+brain	brain_ribo_1	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262884	brain/fastq/brain_ribo_1.fastq.gz	
+brain	brain_ribo_2	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262885	brain/fastq/brain_ribo_2.fastq.gz	
+kidney	kidney_ribo_1	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262888	kidney/fastq/kidney_ribo_1.fastq.gz	
+kidney	kidney_ribo_2	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262889	kidney/fastq/kidney_ribo_2.fastq.gz	
+lung	lung_ribo_1	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262892	lung/fastq/lung_ribo_1.fastq.gz	
+lung	lung_ribo_2	yes	Wang et al. 2021, GEO GSE94982 (C57BL/6, P42)	SRR5262893	lung/fastq/lung_ribo_2.fastq.gz	
+adipose/bat	BAT_RPF1	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary brown adipocytes	SRR18220726	adipose/fastq/SRR18220726.fastq.gz	
+adipose/bat	BAT_RPF2	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary brown adipocytes	SRR18220725	adipose/fastq/SRR18220725.fastq.gz	RiboCode's own periodicity test (metaplots) passed no read length, so RiboCode was not run on this library; it contributes to PRICE calls and to scoring (STAR Methods)
+adipose/beige	beige_RPF1	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary beige adipocytes	SRR18220722	adipose/fastq/SRR18220722.fastq.gz	RiboCode's own periodicity test (metaplots) passed no read length, so RiboCode was not run on this library; it contributes to PRICE calls and to scoring (STAR Methods)
+adipose/beige	beige_RPF2	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary beige adipocytes	SRR18220721	adipose/fastq/SRR18220721.fastq.gz	RiboCode's own periodicity test (metaplots) passed no read length, so RiboCode was not run on this library; it contributes to PRICE calls and to scoring (STAR Methods)
+adipose/wat	WAT_RPF1	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary white adipocytes	SRR18220724	adipose/fastq/SRR18220724.fastq.gz	
+adipose/wat	WAT_RPF2	yes	Martinez et al. 2023, GEO GSE197909 (SRA PRJNA812862); primary white adipocytes	SRR18220723	adipose/fastq/SRR18220723.fastq.gz	RiboCode's own periodicity test (metaplots) passed no read length, so RiboCode was not run on this library; it contributes to PRICE calls and to scoring (STAR Methods)

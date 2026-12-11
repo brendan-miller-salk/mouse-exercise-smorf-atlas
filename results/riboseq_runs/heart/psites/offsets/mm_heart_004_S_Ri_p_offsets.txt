@@ -1,0 +1,62 @@
+## date = '2026-11-20 14:30:40.968218'
+## execstr = '/usr/local/bin/psite results_rerun/index/plastid/reference.canonical_rois.txt results_rerun/psites/offsets/mm_heart_004_S_Ri --count_files results_rerun/align/mm_heart_004_S_Ri.genome.sorted.bam --min_length 20 --max_length 50 --default 12 --require_upstream --aggregate'
+## args = {  
+##          'aggregate'        : True,,
+##          'cmap'             : None,,
+##          'constrain'        : None,,
+##          'count_files'      : ['results_rerun/align/mm_heart_004_S_Ri.genome.sorted.bam'],,
+##          'countfile_format' : 'BAM',,
+##          'default'          : 12,,
+##          'dpi'              : 150,,
+##          'figformat'        : 'png',,
+##          'figsize'          : None,,
+##          'keep'             : False,,
+##          'mapping'          : 'fiveprime',,
+##          'max_length'       : 50,,
+##          'min_counts'       : 10,,
+##          'min_length'       : 20,,
+##          'nibble'           : 0,,
+##          'norm_region'      : None,,
+##          'normalize_over'   : None,,
+##          'offset'           : 0,,
+##          'outbase'          : 'results_rerun/psites/offsets/mm_heart_004_S_Ri',,
+##          'require_upstream' : True,,
+##          'roi_file'         : 'results_rerun/index/plastid/reference.canonical_rois.txt',,
+##          'stylesheet'       : None,,
+##          'sum'              : None,,
+##          'title'            : None,,
+##          'warnlevel'        : 0,
+##        }
+length	p_offset
+20	12
+21	12
+22	7
+23	7
+24	8
+25	9
+26	11
+27	12
+28	12
+29	12
+30	12
+31	12
+32	12
+33	12
+34	12
+35	12
+36	12
+37	12
+38	12
+39	12
+40	12
+41	12
+42	12
+43	12
+44	12
+45	12
+46	12
+47	12
+48	12
+49	12
+50	12
+default	12

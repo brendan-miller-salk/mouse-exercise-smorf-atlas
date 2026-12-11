@@ -1,0 +1,7 @@
+sample	status	call	sense_reads	antisense_reads	sense_fraction	reason
+mm_heart_001_B_Ri	PASS	forward	12417580	48788	0.9961	
+mm_heart_002_B_Ri	PASS	forward	15477214	41189	0.9973	
+mm_heart_003_B_Ri	PASS	forward	12476236	53807	0.9957	
+mm_heart_004_S_Ri	PASS	forward	6430680	25186	0.9961	
+mm_heart_005_S_Ri	PASS	forward	8333758	45393	0.9946	
+mm_heart_006_S_Ri	PASS	forward	7880303	31884	0.996	

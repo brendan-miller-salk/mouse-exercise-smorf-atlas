@@ -1,0 +1,4 @@
+sample	reason
+Liver_F_Sed_ZT4_S375	labelled female; Y-chromosome genes (Ddx3y, Kdm5d, Eif2s3y, Uty) at male level, 149 CPM
+inguinWAT_F_Sed_ZT16_S323	labelled female; partial Y-chromosome signal, 19.7 CPM (lowest male 33)
+inguinWAT_F_Sed_ZT4_S321	pancreatic carryover; Try5 + Prss2 + Cpa1 at 7,086 CPM (no other library > 50)
