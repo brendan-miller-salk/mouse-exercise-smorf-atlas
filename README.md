@@ -49,8 +49,8 @@ python code/figures/figure2.py
 
 | Dataset | Libraries | Source | Accession |
 |---|---|---|---|
-| heart | 6 (left ventricle, male) | van Heesch et al. 2019 | ENA ERP111489 (PRJEB29208) |
-| muscle (quadriceps) | 4 (female) | this study | GEO GSE338210 |
+| heart | 6 (left ventricle) | van Heesch et al. 2019 | ENA ERP111489 (PRJEB29208) |
+| muscle (quadriceps) | 4 | this study | GEO GSE338210 |
 | liver | 5 | this study | GEO GSE338210 |
 | brain, kidney, lung | 2 each | Wang et al. 2021 | GEO GSE94982 |
 | brown, beige, white adipocytes | 2 each (primary cultures) | Martinez et al. 2023 | PRJNA812862 (GEO GSE197909) |
