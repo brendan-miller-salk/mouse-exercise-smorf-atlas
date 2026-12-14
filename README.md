@@ -1,4 +1,4 @@
-# Mouse Exercise smORF Atlas: code and data
+# Multi-tissue smORF catalog of exercise responsiveness: code and data
 
 [![Atlas](https://img.shields.io/badge/HF-Mouse%20Exercise%20smORF%20Atlas-yellow?logo=huggingface)](https://huggingface.co/spaces/brmiller/mouse-exercise-smorf-atlas)
 [![UCSC](https://img.shields.io/badge/UCSC-Ribo--seq%20track%20hub%20(mm39)-green)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=mm39&hubUrl=https://huggingface.co/datasets/brmiller/mouse-exercise-smorf-atlas/resolve/main/ribo_tracks/hub.txt&position=chr3:100110029-100114327)
