@@ -392,8 +392,8 @@ def recessive(a):
 LAB = 0.5                                        # left gutter of the PCA and the UpSet matrix (tissue chips)
 
 # B: PCA of the Ribo-seq featureCounts matrix: canonical genes (counted in every library),
-# log2(CPM + 1), 2,000 most variable genes, centred per gene. First in column 2 since 2026-12-08
-# (user's order: PCA, counts, sharing, architecture)
+# log2(CPM + 1), 2,000 most variable genes, centred per gene. Panel order in column 2:
+# PCA, counts, sharing, architecture.
 tag(C2[0] - 0.12, H, "B")
 smp = pd.read_csv(rp.CATALOG / "samples.tsv", sep="\t")
 cnt = pd.read_csv(rp.CATALOG / "counts.tsv", sep="\t", low_memory=False)
@@ -468,8 +468,7 @@ fig.text(C2[1] / W, (y_c2 - 0.05) / H, "Shared across datasets", fontsize=T_TTL,
 xs = range(len(top))
 bars.bar(xs, top.values, width=0.62, color=COL_PRIM, edgecolor="none")
 for x, n in zip(xs, top.values):
-    if x < 4:       # 9 datasets: the top bars are close in height, so every label goes above its bar
-        bars.text(x, n + sizes.max() * 0.03, f(n), ha="center", va="bottom", rotation=90, fontsize=T_TXT)
+    bars.text(x, n + sizes.max() * 0.03, f(n), ha="center", va="bottom", rotation=90, fontsize=T_TXT)   # every bar
 bars.set_xlim(-0.6, len(top) - 0.4)
 bars.set_ylim(0, sizes.max() * 1.35)
 bars.set_xticks([])
@@ -855,7 +854,7 @@ if TRACK_JOB.exists() and TRACK_TSV.exists():
                                    "of smORF, taller bars clipped")
         TRACK_SCALE[key] = rib[0].get_ylim()[1]
         EVID[key] = evidence(pick[key])                # under the gene name, in the gutter
-        for m_, line in enumerate([EVID[key][0], EVID[key][2]]):     # class, ORBLq (human line dropped; user)
+        for m_, line in enumerate([EVID[key][0], EVID[key][2]]):     # class and ORBLq lines only
             fig.text((C3[0] - 0.06 + 0.0864) / W, (y0 + ph - 0.06 - 0.2 - m_ * 0.1) / H, line, fontsize=T_TXT,
                      color=TXT, ha="left", va="top")
 else:
@@ -998,7 +997,7 @@ L = [f"# Figure 1 statistics",
               + [("Unique", *[f(n) for n in counts["Unique"]])]),
      "",
      "Comprehensive = caller-supported and passes the evidence filters (includes Primary); "
-     "Primary = Comprehensive that passes all three scores. Candidate = every catalogue smORF. "
+     "Primary = Comprehensive that passes all three scores. Candidate = every catalog smORF. "
      "> CDS median = Primary smORFs whose in-frame ribosome density (uniquely mapped reads, codons "
      "between start and stop; for Unreviewed smORFs overlapping an annotated CDS, only codons no CDS "
      "touches) is significantly above the tissue's median annotated CDS (one-sided negative-binomial test, BH FDR < "
@@ -1116,7 +1115,7 @@ L += ["## I. Example smORFs",
      "",
      "Tracks: P-sites per nt per million P-sites in annotated CDS, pooled per tissue; each "
      "panel's scale is the 95th percentile of the smORF's non-zero nt (taller bars clipped). "
-     "'not in catalogue' = no caller found this ORF structure in that tissue; drop-off n/a = "
+     "'not in catalog' = no caller found this ORF structure in that tissue; drop-off n/a = "
      "too few reads around the stop to measure.",
      ""]
 for key in [k for k in ("adipose", "heart_muscle") if k in pick]:     # the two drawn
@@ -1139,7 +1138,7 @@ for key in [k for k in ("adipose", "heart_muscle") if k in pick]:     # the two 
                                         "n/a" if pd.isna(x.dropoff) else f"{x.dropoff:.3f}",
                                         "n/a" if pd.isna(x.unique_rpkm) else f"{x.unique_rpkm:.1f}"))(
                        d[d.tissue == t[2]].iloc[0]))
-                    if (d.tissue == t[2]).any() else (t[0], "not in catalogue", "", "", "", "", "")
+                    if (d.tissue == t[2]).any() else (t[0], "not in catalog", "", "", "", "", "")
                     for t in TISSUES]),
           ""]
 (FIGDIR / "figure1_statistics.md").write_text("\n".join(L) + "\n")

@@ -79,8 +79,8 @@ ORBLQ_CONSTRAINED = 0.9      # Deutsch et al. 2026: ORBLq > 0.9 (10% of untransl
 ORBL_CLASSES = ["Constrained in mammals", "Intact in human, not constrained", "Intact in human, no ORBLq",
                 "No intact ORF in human", "Not lifted to human", "Not tested (non-AUG start)"]
 PLASMA = f"{HERE}/seer"            # SEER plasma proteomics TSVs (seer_extract.py, run where the xlsx files are; committed)
-PLASMA_EXPECTED = ["WSEPPTCLHACVIPEDIMER", "VYSQSGDVIEFVCK", "YPEALFQPSFLGMESCGIHETTFNSIMK"]   # 2026-11-30 matches
-# Add the smORFs excluded in every run that hold a plasma peptide (24 on 2026-11-30) as atlas rows? They are
+PLASMA_EXPECTED = ["WSEPPTCLHACVIPEDIMER", "VYSQSGDVIEFVCK", "YPEALFQPSFLGMESCGIHETTFNSIMK"]   # known matches
+# Add the smORFs excluded in every run that hold a plasma peptide (24) as atlas rows? They are
 # outside the catalog: atlas_config.HIDDEN_ROWS keeps them out of every count and the default table, and the
 # GTF/BED/FASTA downloads hold the Comprehensive smORFs only. Needs code/analysis/smorf_cartoons.py --pan.
 PLASMA_EXTRAS = True
@@ -497,7 +497,7 @@ def load_profiles(rep):
     x = dict(np.load(f"{CART_PLASMA}/profiles.npz", allow_pickle=False))
     for k in ("tissues", "flank", "unique", "n_libraries"):
         if not np.array_equal(z[k], x[k]):
-            die(f"cartoons_plasma/profiles.npz {k} differs from cartoons/profiles.npz; rerun both sbatches")
+            die(f"cartoons_plasma/profiles.npz {k} differs from cartoons/profiles.npz; rerun both cartoon jobs")
     if not np.allclose(z["cds_tot"], x["cds_tot"]):
         die("cartoons_plasma/profiles.npz CDS P-site totals differ from cartoons/profiles.npz")
     out = dict(z)
@@ -596,7 +596,7 @@ def ribo_signal(rep, z, df):
     no_own = dens["own_nt"] == 0
     has_own = rep.index.isin(dens.index[~no_own])
     # Plasma extras are not in ribo_density.tsv. Their own P-sites are the run's orfs.csv
-    # unshared_inframe_psites_unique (equal to psites_own_ for every Comprehensive smORF, checked 2026-11-30) and
+    # unshared_inframe_psites_unique (equal to psites_own_ for every Comprehensive smORF, checked) and
     # own_nt = unshared_nt; the density uses ribo_density's per-run unique CDS P-site total, recovered from its rows.
     # Only runs whose catalogue has the ORF have these; elsewhere they stay blank.
     ext = rep.index[rep["plasma_extra"]]
@@ -659,7 +659,7 @@ def plasma(rep):
     hits = pd.DataFrame(recs, columns=["pan_id", "peptide", "start", "end"])
     missing = sorted(set(PLASMA_EXPECTED) - set(hits["peptide"]))
     if missing:
-        die(f"plasma: peptides known to lie in catalogue smORFs (2026-11-30) no longer match: {missing}")
+        die(f"plasma: peptides known to lie in catalog smORFs no longer match: {missing}")
     hits = hits.merge(pep, on="peptide", how="left").merge(prod.drop(columns="quantified"), on="product_id", how="left")
     hits["n_in_smorf"] = hits.groupby(["pan_id", "product_id"])["peptide"].transform("nunique")
     hits = hits.sort_values(["pan_id", "start"]).reset_index(drop=True)
@@ -768,7 +768,7 @@ def readable(d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-cartoons", action="store_true", help="skip cartoons/profiles (dev, before the sbatch)")
+    ap.add_argument("--no-cartoons", action="store_true", help="skip cartoons/profiles (dev, before the cartoon job)")
     ap.add_argument("--strict-mtime", action="store_true")
     a = ap.parse_args()
     os.makedirs(f"{DATA}/downloads", exist_ok=True)
@@ -914,7 +914,7 @@ def main():
     for c in pl.columns:
         rep[c] = pl[c]
     pl_hits.to_parquet(f"{DATA}/plasma.parquet", index=False, compression="zstd")
-    if os.path.exists(f"{DATA}/plasma_de.parquet"):     # SEER quantification no longer shown (2026-12-08)
+    if os.path.exists(f"{DATA}/plasma_de.parquet"):     # SEER quantification is not shown
         os.remove(f"{DATA}/plasma_de.parquet")
 
     log("downloads")

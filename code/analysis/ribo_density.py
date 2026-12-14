@@ -15,7 +15,7 @@ Rows are the smORF rows of results/bulk_rnaseq/gene_annotation.tsv.
 
     code/analysis/ribo_density.py        (from the project root)
 
-density_<tissue> (used by Figure 2 D-J; pre-submission review 2026-11-18) is the smORF's OWN signal:
+density_<tissue> (Figure 2 D-J) is the smORF's OWN signal:
 in-frame P-sites from uniquely mapped reads (results/psites/unique/) on its own sequence (nt that no
 Ensembl CDS reads in the smORF's frame, smorf_cartoons.own_mask), per million unique CDS P-sites, per kb
 of own sequence. NaN when the smORF has no own sequence (e.g. exact TrEMBL matches). The all-read

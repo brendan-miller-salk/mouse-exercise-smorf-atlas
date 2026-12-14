@@ -5,8 +5,7 @@
 # Conventions from deseq_quad.R: rowSums >= 5, fitType local, poscounts size factors on
 # GENCODE genes only (featureCounts -O counts host-gene reads again on smORF rows).
 # Design ~ Sex + Group + Time + Tissue; each tissue vs the mean of the others (<T>_vs_rest), the Ribo-seq
-# groups with the brain regions and the adipose depots pooled (<G>_vs_restgroups; was <G>_vs_rest5 with five
-# groups), and every pairwise tissue contrast.
+# groups with the brain regions and the adipose depots pooled (<G>_vs_restgroups), and every pairwise tissue contrast.
 # PCA: vst(blind = FALSE), the 2,000 most variable GENCODE genes, centred (as Figure 1B).
 #   Rscript code/analysis/deseq_tissues.R        (from the project root; code/analysis/deseq_tissues.R)
 suppressPackageStartupMessages({

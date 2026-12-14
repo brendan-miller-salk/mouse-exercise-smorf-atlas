@@ -18,7 +18,7 @@ Sources per library (used libraries: results/riboseq_runs/<run>/):
                                                 intersected here with annotated CDS (index/reference.filtered.gtf)
   callers/ribocode/<lib>_pre_config.txt, <lib>.txt     RiboCode metaplots lengths and its ORF calls
 Libraries not used:
-  liver 479-31                liver/results_2026-09/ (the 2026-09 liver run, which stopped at its P-site check).
+  liver 479-31                liver/results_2026-09/ (an earlier liver run, which stopped at its P-site check).
                               Its P-site check summary is recomputed here with the current psite_check.py
                               (same thresholds) from that run's aggregate metagene profile and offsets.
 """
@@ -297,7 +297,7 @@ for disp, run in RUNS:
                            + row["note"]).strip()
         if run == "muscle" and not used:
             row["psite_status"] = "not run"
-            row["psite_reason"] = "the 2026-09-22 run pre-dates the P-site check"
+            row["psite_reason"] = "the earlier run pre-dates the P-site check"
         rows.append(row)
         print(f"{run}\t{lib}\tdone", file=sys.stderr)
 

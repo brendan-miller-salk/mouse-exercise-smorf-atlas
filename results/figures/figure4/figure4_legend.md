@@ -8,7 +8,7 @@
 
 **(C)** Quadriceps RW vs Sed log2 FC of ten MetaMEx endurance-training genes (five largest increases and decreases) in each sex × ZT cell, beside the MetaMEx log2 FC. ρ, Spearman correlation with MetaMEx over 1,893 genes.
 
-**(D–I)** RW vs Sed volcano plots of the 1,252 muscle-specific Unreviewed Comprehensive smORFs by architecture (rows, sex; columns, ZT): upstream **(D)**, internal **(E)**, isoform **(F)**, downstream **(G)**, non-coding **(H)**, and TrEMBL+ **(I)**.
+**(D–I)** RW vs Sed volcano plots of the 1,252 muscle-specific Unreviewed Comprehensive smORFs by architecture (rows, sex; columns, ZT): upstream **(D)**, internal **(E)**, isoform **(F)**, downstream **(G)**, non-coding **(H)**, and TrEMBL+ **(I)**. Numbers in each plot count smORFs higher (red) and lower (blue) in RW at padj < 0.05.
 
 **(J–L)** lncRNA smORFs with an exercise **(J)**, sex **(K)**, or time-of-day **(L)** main effect. Top, normalized counts per library (n = 3/sex/group/ZT); bottom, transcript model and quadriceps Ribo-seq P-sites.
 

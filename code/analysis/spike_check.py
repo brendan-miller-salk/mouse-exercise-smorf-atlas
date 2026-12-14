@@ -12,7 +12,7 @@ Per-read logic, scopes and BH are the 5'-base check's (unique5p_common / unique5
 the workflow's stored values exactly; the summary re-checks that before reporting anything.
 Control: Reviewed Primary smORFs (genuine proteins), same >= 5-after-removal test on body P-sites.
 
-  python spike_check.py lib --index N              one library (N = 0..23, Slurm array task)
+  python spike_check.py lib --index N              one library (N = 0..23)
   python spike_check.py summary                    pool, validate, apply, write unique_read_check/spike/
 """
 import argparse

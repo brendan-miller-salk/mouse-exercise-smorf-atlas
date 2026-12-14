@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tau tissue specificity (Yanai et al. 2005) of every bulk RNA-seq counts row.
 
-Port of the original submission's tau script to the revision's
+Tau tissue-specificity index on the bulk RNA-seq
 counts: results/bulk_rnaseq/counts.tsv (569 libraries, read pairs, GENCODE vM33 genes
 plus the Unreviewed Comprehensive smORFs as pan_id rows).
 

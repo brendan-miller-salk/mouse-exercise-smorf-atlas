@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure 2: tissue-specific (tau > 0.9) bulk RNA-seq clusters and their smORFs' Ribo-seq.
 
-Port of the original submission's Figure 2 script to the revision's data.
+Figure 2: tissue-specific expression of smORF transcripts across 24 tissues and the Ribo-seq density of each tissue's smORFs.
   A  how the figure was made
   B  k-means of row-z-scored log2RPKM over 14 tissues, every tau > 0.9 counts row (GENCODE genes
      and Unreviewed Comprehensive smORFs) except the iWAT carryover rows (inguinal lymph node,
@@ -80,7 +80,7 @@ T_TAG, T_TTL, T_TXT = SZ.tag, 7.0, 6.0
 LW = 0.6
 TXT = "#000000"
 
-# ── analysis settings (the original's, where they still apply) ───────────────
+# ── analysis settings ───────────────
 TAU_MIN = 0.9
 K_SEEDS = (41, 1, 7)     # elbow scan seeds (k = the first one's knee; the others are a check)
 N_MARK = 1               # C: known markers per cluster (1 per cluster: C's 9 rows match B's)
@@ -117,7 +117,7 @@ PANELS = [("D", "Heart"), ("E", "Muscle"), ("F", "Liver"), ("G", "Brain"), ("H",
 OWN_RIBO = {"Liver": ["liver"], "Adipose": ["bat", "beige", "wat"], "Brain": ["brain"], "Heart": ["heart"],
             "Muscle": ["muscle"], "Kidney": ["kidney"], "Lung": ["lung"]}
 
-# blue -> white -> red (the original's gradient; no green)
+# blue -> white -> red (no green)
 HM_CMAP = LinearSegmentedColormap.from_list("bwr_cell", ["#4575b4", "white", "#d73027"])
 Z_LIM = 2.5
 COL_SMORF = ct.UNREVIEWED_COLOR
@@ -403,7 +403,7 @@ for tis, cid in champ.items():
     pool_n[tis] = {"smorfs": len(p), "eligible": len(ok), "own_top": len(rank)}
     picks[tis] = top
 
-# (the muscle lncRNA heatmap and cartoons, old panels D-G, are Figure 3: code/figures/figure3.py)
+# (the muscle lncRNA heatmap and cartoons are Figure 3: code/figures/figure3.py)
 
 # ── tables ───────────────────────────────────────────────────────────────────
 DATA.mkdir(exist_ok=True)

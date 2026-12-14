@@ -2,7 +2,7 @@
 """RiboCode replication sensitivity: how many smORFs survive if a RiboCode-only call
 must come from >= 2 libraries.
 
-Why: the workflow runs RiboCode once per library (one BAM per config) and unions the calls
+The workflow runs RiboCode once per library (one BAM per config) and unions the calls
 at raw pval_combined <= 0.05, while PRICE runs once per dataset on the pooled BAMs
 (BH FDR 0.1).
 

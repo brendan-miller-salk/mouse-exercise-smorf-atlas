@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 3: translated lncRNA smORFs of the muscle cluster (Figure 2's old panels D-G).
+"""Figure 3: translated lncRNA smORFs of the muscle cluster lie near muscle genes.
 
   A    genome circos of the Muscle cluster's lncRNA smORFs, its key beside it. Rings, outside in: chromosomes
        (chr11, zoomed in B, darker); smORF ticks (Primary / Comprehensive / not called in muscle: in the cluster by

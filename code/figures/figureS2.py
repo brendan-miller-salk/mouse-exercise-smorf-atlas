@@ -20,7 +20,7 @@ most 2 per codon) get tracks; the first passing Figure 5's track rule wins. PINN
 
 Inputs: results/catalog/orfs.csv, each run's scoring/orf_candidates.bed12, the genome;
 results/figures/figureS2/data/figureS2_tracks.pkl from code/analysis/smorf_cartoons.py --save-job, for the smORFs this
-script writes to data/figureS2_shortlist.txt (run it, then the sbatch, then this again).
+script writes to data/figureS2_shortlist.txt (run it, then the track job, then this again).
 
     python code/figures/figureS2.py        (from the project root)
 

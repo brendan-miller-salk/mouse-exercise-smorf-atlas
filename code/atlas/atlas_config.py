@@ -1,8 +1,7 @@
 """Mouse Exercise smORF Atlas: everything dataset-specific lives here.
 
-app.py (the generic engine from atlas_template/) reads these names. Data files are
-built by build/build_atlas_data.py from ../all_tissues_combined/ and friends; never
-edit data/ by hand. Do not import streamlit at module level.
+app.py reads the names defined here. Data files are built by build/build_atlas_data.py
+from all_tissues_combined/ and the other results folders; never edit data/ by hand. Do not import streamlit at module level.
 """
 import functools
 import html
@@ -412,7 +411,7 @@ for _c, _t in BULK_CPM_COLS.items():
 PINNED_COLUMNS = ["pan_id", "status", "uniprot_score_shown", "host_gene_name", "general_smorf_type", "smorf_type"]
 TABLE_TRIM = {"nt_seq": 40, "aa_seq": 40}   # characters sent to the table; entries and downloads keep the full sequence
 # Never sent to the results table, in any view (incl. "All summary columns"); entry pages and downloads keep them.
-# ucsc_url was half of the ~10 MB of table data the Space re-sent on every click (2026-11-23).
+# ucsc_url was half of the ~10 MB of table data the Space re-sent on every click.
 TABLE_HIDE = ["ucsc_url"]
 TABLE_HINT = "Tick the box at the start of a row to open its entry page, which links to the UCSC Genome Browser."
 COLUMN_VIEWS = {
@@ -432,7 +431,7 @@ COLUMN_VIEWS = {
     "All summary columns": None,
 }
 # Left out of the catch-all view only: the per-tissue blocks have their own views, and with them the catch-all
-# re-sent 36 MB instead of 23 MB per rerun (2026-11-24). The downloads and entry pages keep them.
+# re-sent 36 MB instead of 23 MB per rerun. The downloads and entry pages keep them.
 TABLE_ALL_EXCLUDE = [c for cols in RIBO_COLS.values() for c in cols] + list(BULK_CPM_COLS)
 DEFAULT_SORT = [("n_primary", False), ("pan_id", True)]
 
@@ -464,7 +463,7 @@ def _row_groups(rel, col, _mt):
 
 def rows_for(rel, col, key):
     """Rows of a data table whose `col` equals `key`, through an index built once per file version
-    (scanning deseq's 2M rows was ~90 ms per entry page, 2026-11-24). None if the file is absent."""
+    (scanning deseq's 2M rows was ~90 ms per entry page). None if the file is absent."""
     mt = _mtime(rel)
     t = _table(rel, mt)
     if t is None:

@@ -7,12 +7,11 @@
                        catalogue smORFs), gene_name, and for smORFs host_gene, smorf_type,
                        blastoff_class, comprehensive_in, primary_in (from the GTF's gene rows)
   summary.tsv          featureCounts assignment status x library
-  completeness.tsv     per library: pairs counted now vs reads counted by the Dec 2024 run
-                       (featureCount.sh on the original /project BAMs, each mate counted),
-                       ratio (~0.5 when intact), status ok / low / no_output / no_old_run.
-                       counts.tsv keeps ok and no_old_run (3 old summaries were blanked by the
-                       /project migration). The 24 BAMs on its INCOMPLETE list were realigned
-                       (STAR); 2 libraries have no usable FASTQs.
+  completeness.tsv     per library: pairs counted now vs reads counted by an earlier featureCounts
+                       run (each mate counted), ratio (~0.5 when intact), status ok / low /
+                       no_output / no_old_run. counts.tsv keeps ok and no_old_run. The 24 BAMs on
+                       its INCOMPLETE list were realigned (STAR);
+                       2 libraries have no usable FASTQs.
 
 Counted with -O, so a read over a smORF also counts for its host gene: estimate DESeq2 size
 factors on the GENCODE genes only (gene_type != 'smORF', controlGenes).
@@ -88,8 +87,8 @@ for lib in expected:
                      ratio=None if ratio is None else round(ratio, 4), status=status))
 comp = pd.DataFrame(rows).set_index("library")
 comp.to_csv(f"{OUT}/completeness.tsv", sep="\t")
-# no_old_run is kept: every BAM was scanned for the migration's zeroed chunks (2026-09-30), so a
-# blank old summary no longer means an unchecked BAM.
+# no_old_run is kept: every BAM was scanned for zeroed chunks, and a blank old summary
+# no longer means an unchecked BAM.
 KEPT = {"ok", "no_old_run"}
 keep = comp.index[comp["status"].isin(KEPT)]
 print("completeness: " + ", ".join(f"{k} {v}" for k, v in comp["status"].value_counts().items()), file=sys.stderr)
@@ -107,8 +106,8 @@ with gzip.open(GTF, "rt") as fh:
         if f[2] == "gene":
             a = dict(ATTR.findall(f[8]))
             attrs[a["gene_id"]] = {k: a.get(k, "") for k in KEEP}
-# Keep only features still in the GTF: a catalogue filter change (2026-11-17, psORF distinct-codon
-# rule) drops smORFs without a recount. Counted with -O and no --fraction, so every remaining
+# Keep only features still in the GTF: the psORF distinct-codon
+# rule drops smORFs without a recount. Counted with -O and no --fraction, so every remaining
 # feature's count is unchanged. A GTF smORF missing from per_bam means a recount is needed
 # (non-coding GENCODE genes have no CDS rows, so -t CDS never outputs them).
 uncounted = [g for g, a in attrs.items() if a["gene_type"] == "smORF" and g not in ann.index]

@@ -1,6 +1,6 @@
 # Figure 1 statistics
 
-Written by `code/figures/figure1.py` on 2026-12-10 from `results/catalog/` and each run's `results/`. smORF = <= 150 aa. Unique = one ORF structure (pan_id) across tissues. Counts are smORFs unless stated.
+Written by `code/figures/figure1.py` on 2026-12-11 from `results/catalog/` and each run's `results/`. smORF = <= 150 aa. Unique = one ORF structure (pan_id) across tissues. Counts are smORFs unless stated.
 
 ## A. Pipeline
 
@@ -100,7 +100,7 @@ featureCounts, 22,178 canonical genes counted in all 27 libraries; log2(CPM + 1)
 | WAT | 14,203 | 3,430 | 1,800 | 568 |
 | Unique | 74,922 | 27,088 | 12,180 | 3,527 |
 
-Comprehensive = caller-supported and passes the evidence filters (includes Primary); Primary = Comprehensive that passes all three scores. Candidate = every catalogue smORF. > CDS median = Primary smORFs whose in-frame ribosome density (uniquely mapped reads, codons between start and stop; for Unreviewed smORFs overlapping an annotated CDS, only codons no CDS touches) is significantly above the tissue's median annotated CDS (one-sided negative-binomial test, BH FDR < 0.05; flag `above_cds_median` in orfs.csv). Unique: in at least one tissue.
+Comprehensive = caller-supported and passes the evidence filters (includes Primary); Primary = Comprehensive that passes all three scores. Candidate = every catalog smORF. > CDS median = Primary smORFs whose in-frame ribosome density (uniquely mapped reads, codons between start and stop; for Unreviewed smORFs overlapping an annotated CDS, only codons no CDS touches) is significantly above the tissue's median annotated CDS (one-sided negative-binomial test, BH FDR < 0.05; flag `above_cds_median` in orfs.csv). Unique: in at least one tissue.
 
 | Tissue | CDS median density | CDS used |
 |---|---|---|
@@ -248,7 +248,7 @@ All five types, ORBLq > 0.9 per class (not drawn): SAM 45 of 225 (20.0%), PRISM 
 
 ## I. Example smORFs
 
-Tracks: P-sites per nt per million P-sites in annotated CDS, pooled per tissue; each panel's scale is the 95th percentile of the smORF's non-zero nt (taller bars clipped). 'not in catalogue' = no caller found this ORF structure in that tissue; drop-off n/a = too few reads around the stop to measure.
+Tracks: P-sites per nt per million P-sites in annotated CDS, pooled per tissue; each panel's scale is the 95th percentile of the smORF's non-zero nt (taller bars clipped). 'not in catalog' = no caller found this ORF structure in that tissue; drop-off n/a = too few reads around the stop to measure.
 
 ### Vgll3 uoORF, 72 aa (muscle, beige, BAT)
 
@@ -258,10 +258,10 @@ Tracks: P-sites per nt per million P-sites in annotated CDS, pooled per tissue; 
 
 | Tissue | Set | ppm | PIF | Uniformity | Drop-off | Unique RPKM |
 |---|---|---|---|---|---|---|
-| Heart | not in catalogue |  |  |  |  |  |
+| Heart | not in catalog |  |  |  |  |  |
 | Muscle | primary | 1.56 | 0.892 | 0.769 | 1.000 | 9.2 |
-| Liver | not in catalogue |  |  |  |  |  |
-| Brain | not in catalogue |  |  |  |  |  |
+| Liver | not in catalog |  |  |  |  |  |
+| Brain | not in catalog |  |  |  |  |  |
 | Kidney | excluded | 0.15 | 0.900 | 0.833 | n/a | 1.1 |
 | Lung | excluded | 0.28 | 0.958 | 0.889 | n/a | 2.1 |
 | BAT | primary | 6.33 | 0.552 | 0.718 | 1.000 | 29.7 |
@@ -278,11 +278,11 @@ Tracks: P-sites per nt per million P-sites in annotated CDS, pooled per tissue; 
 |---|---|---|---|---|---|---|
 | Heart | primary | 42.97 | 0.920 | 0.914 | 0.998 | 319.8 |
 | Muscle | primary | 13.12 | 0.762 | 0.944 | 0.996 | 84.6 |
-| Liver | not in catalogue |  |  |  |  |  |
-| Brain | not in catalogue |  |  |  |  |  |
-| Kidney | not in catalogue |  |  |  |  |  |
-| Lung | not in catalogue |  |  |  |  |  |
-| BAT | not in catalogue |  |  |  |  |  |
-| Beige | not in catalogue |  |  |  |  |  |
-| WAT | not in catalogue |  |  |  |  |  |
+| Liver | not in catalog |  |  |  |  |  |
+| Brain | not in catalog |  |  |  |  |  |
+| Kidney | not in catalog |  |  |  |  |  |
+| Lung | not in catalog |  |  |  |  |  |
+| BAT | not in catalog |  |  |  |  |  |
+| Beige | not in catalog |  |  |  |  |  |
+| WAT | not in catalog |  |  |  |  |  |
 

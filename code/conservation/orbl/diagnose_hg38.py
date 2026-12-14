@@ -4,7 +4,7 @@
     $T/orbl_venv/bin/python code/conservation/orbl/diagnose_hg38.py CHAIN MM39_FA HG38_FA      (project root)
 
 Liftover reasons follow lift_hg38.py's rules, first failure wins; an exon whose length changed (net indel) is reported
-as such but is lifted and sent to ORBL, as lift_hg38.py does since 2026-12-08. For lifted smORFs the spliced hg38
+as such but is lifted and sent to ORBL, as lift_hg38.py does. For lifted smORFs the spliced hg38
 sequence is read and checked: length a multiple of 3, ATG start, stop codon at the end, no in-frame stop before it. The mouse sequence is checked the same way, as a control on the coordinates. ORBL's own
 components (ATGRelBL, StopRelBL, FrameRelBL) come from hg38/orbl.tsv. Writes results/conservation/orbl/hg38_diagnosis.tsv
 and prints the tallies for the ORBLq-eligible set (Unreviewed, ATG start, ORBL biotype not mixed).
@@ -141,7 +141,7 @@ def main():
     print("\nLiftover, eligible:")
     for k, v in Counter(r["lift"] for r in el).most_common():
         print(f"  {v:6,}  {k}")
-    print("\nIndel cases: human sequence between the lifted exon ends (sent to ORBL since 2026-12-08):")
+    print("\nIndel cases: human sequence between the lifted exon ends (sent to ORBL):")
     for k, v in sorted(Counter((r["lift"], r["human_orf"]) for r in el if r["lift"].startswith("exon length")).items(),
                        key=lambda kv: -kv[1]):
         print(f"  {v:6,}  {k[0]:50s} {k[1]}")

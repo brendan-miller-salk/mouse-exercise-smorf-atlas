@@ -7,9 +7,9 @@ environment variables when the defaults do not match your machine:
   RIBOSEQ_REFS      reference directory: GRCm39.primary_assembly.genome.fa (+ .fai), ensembl110.GRCm39.chr.gtf,
                     ensembl110.GRCm39.cdna.fa, gencode.vM33.primary_assembly.annotation.gtf.gz, uniprot_*/ and
                     ensembl110_conservation/ (built by the workflow's refs/fetch_references.sh).
-                    Default: ../pipelines/riboseq/refs next to this repository. Only the genome-reading steps need it.
+                    Default: ../refs next to this repository. Only the genome-reading steps need it.
   ORF_WORKFLOW_DIR  the ORF-calling and translation-signature scoring workflow (the Zenodo code record, unzipped).
-                    Only the QC scripts import from it; no figure needs it. Default: ../pipelines/orf-workflow.
+                    Only the QC scripts import from it; no figure needs it. Default: ../orf-workflow.
   SITE_DATA         the folder holding the raw data (bulk RNA-seq BAMs in bulk_transcriptome/aligned_bam, the
                     quadriceps Ribo-seq FASTQs). Default: the parent of this repository.
 """
@@ -18,8 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent       # this file is code/repo_paths.py
 SITE = Path(os.environ.get("SITE_DATA", ROOT.parent))
-REFS = Path(os.environ.get("RIBOSEQ_REFS", SITE / "pipelines" / "riboseq" / "refs"))
-ORF_WORKFLOW_DIR = Path(os.environ.get("ORF_WORKFLOW_DIR", SITE / "pipelines" / "orf-workflow"))
+REFS = Path(os.environ.get("RIBOSEQ_REFS", SITE / "refs"))
+ORF_WORKFLOW_DIR = Path(os.environ.get("ORF_WORKFLOW_DIR", SITE / "orf-workflow"))
 ORF_WORKFLOW_SCRIPTS = ORF_WORKFLOW_DIR / "workflow" / "scripts"
 
 # --- the repository's layout --------------------------------------------------------------------------------

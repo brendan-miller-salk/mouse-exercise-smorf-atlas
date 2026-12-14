@@ -15,7 +15,7 @@ Figure S7 (related to Figure 5): the quadriceps exercise response of each compar
      <= 200 mm; 21 constructs, one compartment per row of seven). One unit per construct, bordered by its annotation class (Unreviewed solid blue, Reviewed < 5/5
      dashed black, Reviewed 5/5 solid black; ordered by class): gene + type + length; the quadriceps Ribo-seq track
      (smorf_cartoons.draw_panel, as the Figure 4 J-L examples); three square image boxes side by side (Marker,
-     ALFA, Merge), placeholders until the IF photos arrive (IMAGES); the quadriceps bulk RNA-seq DESeq2
+     ALFA, Merge), grey placeholders for the micrographs, which are placed in Illustrator (IMAGES); the quadriceps bulk RNA-seq DESeq2
      normalized counts per library, Sed vs RW in each sex x time group (figure4.py's box plot), with the RW vs
      Sed padj of the best cell. Reviewed constructs are counted as their GENCODE gene (the bulk counts carry
      Unreviewed smORFs as their own rows only).
@@ -23,8 +23,6 @@ Figure S7 (related to Figure 5): the quadriceps exercise response of each compar
      cell, smORFs Comprehensive in muscle), one grid per compartment. UniProt
      5/5 Reviewed smORFs are diamonds, plotted as their GENCODE gene; DeepLoc calls are dots (Unreviewed smORFs
      as themselves, Reviewed < 5/5 as their gene).
-  The old C, E, G (top-ranked candidates per compartment) were dropped; their tables
-  (data/figure5_{candidates,picks,shortlist}.tsv, figure5_tracks.pkl) stay on disk, no longer written.
 
 Inputs (batch jobs; rerun them first after a recount or a combine_results.py):
   results/bulk_rnaseq/deseq_quad/       code/analysis/deseq_quad.R
@@ -301,7 +299,7 @@ con = con.sort_values(["_b", "_r", "_o"]).drop(columns=["_b", "_r"]).set_index("
 # annotation class (unit border): Unreviewed (incl. TrEMBL-identical), Reviewed with UniProt
 # annotation score < 5/5, Reviewed 5/5; scores from results/localization/reviewed/reviewed_uniprot_sl.csv (as A)
 # The border class uses the MOUSE entry's score (as A); an "H" badge marks a mouse entry < 5/5 whose HUMAN ortholog
-# is 5/5. Source: UniProt REST, 2026-11-23: construct gene ->
+# is 5/5. Source: UniProt REST: construct gene ->
 # (UniProt gene, mouse accession, mouse score, human ortholog accession, human score). Checked against
 # results/localization/reviewed/reviewed_uniprot_sl.csv (the release A uses) below.
 UNIPROT_SCORES = {
@@ -336,7 +334,7 @@ CONSTRUCT_IDS.write_text("\n".join(con["pan_id"]) + "\n")
 _sl_all = pd.read_csv(LOC / "reviewed" / "reviewed_uniprot_sl.csv", index_col="pan_id")
 for p_, r_ in con[con["reviewed"]].iterrows():
     if p_ in _sl_all.index and int(_sl_all.at[p_, "annotation_score"]) != r_["ann_score"]:
-        print(f"  NOTE: {r_['gene']} mouse score {r_['ann_score']}/5 (REST 2026-11-23) vs "
+        print(f"  NOTE: {r_['gene']} mouse score {r_['ann_score']}/5 (REST) vs "
               f"{int(_sl_all.at[p_, 'annotation_score'])}/5 in reviewed_uniprot_sl.csv")
 
 jobs = sc.load_tracks(CONSTRUCT_TRACKS) if CONSTRUCT_TRACKS.exists() else {}
@@ -735,7 +733,6 @@ rarrow(aa_, 2.22, (L1 + L2) / 2 - 0.05, 2.38, L2)
 rarrow(aa_, 3.38, L1, 3.54, L1)
 rarrow(aa_, 3.38, L2, 3.54, L2)
 rarrow(aa_, 2.22, L3, 3.54, L3)
-# (the counts table takes the place of the removed cell cartoon)
 # counts: compartment x source (all Comprehensive smORFs; multi-label calls count in each)
 tx0, cols_x = 5.24, (6.10, 6.72)                       # chip centre; UniProt, DeepLoc right edges
 aa_.text(cols_x[0], L1 + 0.06, "UniProt", fontsize=T_TXT, ha="right", va="center")
@@ -943,7 +940,7 @@ L = ["# Figure 5 statistics", "",
                 RIBO_RUN.get(r.pan_id, ("none",))[0], f"{RIBO_RUN[r.pan_id][1]:.2f}" if r.pan_id in RIBO_RUN else "",
                 f"{RIBO_RUN[r.pan_id][2]:.2f}" if r.pan_id in RIBO_RUN else "", f"{TRACK_SCALE.get(r.pan_id, np.nan):g}",
                 r.if_result] for r in con.itertuples()]), "",
-     "UniProt annotation scores of the Reviewed constructs (UniProt REST, 2026-11-23; UNIPROT_SCORES). Border = mouse "
+     "UniProt annotation scores of the Reviewed constructs (UniProt REST; UNIPROT_SCORES). Border = mouse "
      "score (Reviewed 5/5 solid black, < 5/5 dashed black; Unreviewed, incl. TrEMBL-identical, solid blue); "
      "H badge = mouse < 5/5 and human ortholog 5/5.", "",
      md_table(["Construct", "UniProt gene", "Mouse entry", "Mouse score", "Human ortholog", "Human score", "Class",

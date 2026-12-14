@@ -8,7 +8,7 @@
 
 **(C)** smORFs per dataset: candidates, Comprehensive (light blue), Primary (mid blue), and Primary with in-frame P-site density above the dataset’s median annotated CDS (dark blue; one-sided negative-binomial test, BH FDR < 0.05). Unique, each smORF counted once across datasets.
 
-**(D)** UpSet plot of the datasets in which each smORF is Primary (the 15 largest of 399 combinations).
+**(D)** UpSet plot of the datasets in which each smORF is Primary (the 15 largest of 399 combinations). Numbers above the bars, Primary smORFs in each combination.
 
 **(E)** Primary smORFs by architecture relative to the host transcript (smORF, blue; UTR, thin gray; annotated CDS, thick black).
 
@@ -20,6 +20,6 @@
 
 **(I)** Two UniProt-absent smORFs: a SAM-C50 uoORF in Vgll3 (top) and a PRISM uORF in Asb2 (bottom). Under each gene name, the ShortStop class (for Vgll3, the SAM tier as in **G**; for Asb2, the fraction of the 100 SAM-Consensus models in agreement) and the ORBLq. Host transcript (upper row) and smORF (lower row, blue) with start (green) and stop (magenta) codons, above pooled Ribo-seq P-sites per dataset (in frame, tissue color; +1 and +2 frames, gray).
 
-Counts are unique smORFs (one ORF structure across datasets) unless stated. smORF, ORF ≤ 150 aa; CDS, coding sequence; PIF, proportion of in-frame P-sites; BH, Benjamini-Hochberg; eWAT, gonadal white adipose tissue; iWAT, inguinal white adipose tissue; BF, biceps femoris; EDL, extensor digitorum longus; SM, semimembranosus; ST, semitendinosus; TA, tibialis anterior; SAM, Swiss-Prot analog microprotein; PRISM, physicochemically resembling in silico microprotein; ORBLq, ORF relative branch length quantile; uORF, upstream ORF; uoORF, upstream overlapping ORF; iORF, internal ORF; dORF, downstream ORF; lncRNA, long noncoding RNA.
+Counts are unique smORFs (one ORF structure across datasets) unless stated. smORF, ORF ≤ 150 aa; CDS, coding sequence; PIF, proportion of in-frame P-sites; BH, Benjamini-Hochberg; BAT, brown adipose tissue (bulk RNA-seq) or primary brown adipocytes (Ribo-seq); Beige and WAT, primary beige and white adipocytes (Ribo-seq); eWAT, gonadal white adipose tissue; iWAT, inguinal white adipose tissue; BF, biceps femoris; EDL, extensor digitorum longus; SM, semimembranosus; ST, semitendinosus; TA, tibialis anterior; SAM, Swiss-Prot analog microprotein; PRISM, physicochemically resembling in silico microprotein; ORBLq, ORF relative branch length quantile; uORF, upstream ORF; uoORF, upstream overlapping ORF; iORF, internal ORF; dORF, downstream ORF; lncRNA, long noncoding RNA.
 
 See also Figures S1–S4.

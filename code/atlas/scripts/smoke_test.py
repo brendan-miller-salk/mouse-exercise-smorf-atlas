@@ -3,8 +3,8 @@
     python scripts/smoke_test.py
     SMOKE_ENTRY_ID=pan_059419 python scripts/smoke_test.py    # entry page of a chosen record
 
-Uses Streamlit's AppTest (no browser). It proves the script runs end to end
-against your data and config; it does not prove the CSS looks right, and it
+Uses Streamlit's AppTest (no browser). It checks that the app runs end to end
+on the data and config in this folder; it does not check that the CSS looks right, and it
 does not exercise a long-running server (each run is a fresh process). For
 looks, open the app.
 """

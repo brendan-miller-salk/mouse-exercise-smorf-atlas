@@ -4,7 +4,7 @@
 Runs where the xlsx files are (they stay out of git); the TSVs are committed for the build to read
 after `git pull`. Needs openpyxl, e.g.
 
-    ~/miniconda/bin/python3 -I code/atlas/build/seer_extract.py
+    python3 -I code/atlas/build/seer_extract.py
 
 Inputs (seer/supplementary_tables/)                     Output (code/atlas/build/seer/)
   TableS1_novel_peptides.xlsx  "Novel peptides"           plasma_peptides.tsv   110 reported peptides (tier A/B)

@@ -93,10 +93,10 @@ def main():
     pan_of_key = {k: f"pan_{i:0{width}d}" for i, k in enumerate(distinct, 1)}
     pan = {t: {o: pan_of_key[k] for o, k in keys[t].items()} for t in TISSUES}
 
-    # --- GATE: pan_id renumbering (2026-11-18) ----------------------------------
+    # --- gate: pan_id renumbering ----------------------------------
     # Every figure pick, PINNED dict, frozen cluster file and track cache is keyed by pan_id.
     # A combine whose catalogue differs from the last one renumbers pan_ids, silently re-pointing all of them at
-    # other ORFs. So: if pan_id_keys.tsv exists and the new numbering differs in ANY pan_id, stop before writing
+    # other ORFs. If pan_id_keys.tsv exists and the new numbering differs in any pan_id, stop before writing
     # anything unless --allow-renumber was given; with it, archive the old keys first.
     key_line = {pan_of_key[k]: f"{k[0]}\t{k[1]}\t{k[2]}\t{k[3]}\t" + ",".join(f"{a}-{b}" for a, b in k[4])
                 for k in distinct}
@@ -137,7 +137,7 @@ def main():
 
     # --- orfs.csv -------------------------------------------------------------
     # Columns are those every run has, in the first run's order. A run annotated by a newer tool
-    # version can carry extra columns (brain, 2026-11-17: ShortStop v1.2.0's shortstop_sam_*); those
+    # version can carry extra columns (brain: ShortStop v1.2.0's shortstop_sam_*); those
     # are dropped with a note rather than left blank for the other runs.
     heads = {t: list(pd.read_csv(res[t] / "orfs.csv", nrows=0).columns) for t in TISSUES}
     first = next(iter(TISSUES))

@@ -14,5 +14,5 @@ fi
 
 cd "$ROOT"   # Streamlit reads .streamlit/config.toml from the launch directory
 python -c "import watchdog" 2>/dev/null || echo \
-  "Tip: pip install watchdog. Without it, runOnSave can silently never fire (common on cloud-synced folders) and the server keeps serving old code." >&2
+  "Install watchdog (pip install watchdog); without it runOnSave may never fire on a cloud-synced folder and the server keeps serving old code." >&2
 exec streamlit run app.py --server.port "${PORT:-8501}" --server.runOnSave true

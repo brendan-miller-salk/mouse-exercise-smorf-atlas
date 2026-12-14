@@ -1,6 +1,5 @@
 """
-cell_typography.py — Auto-optimized typography for Cell journal figures (matplotlib)
-==============================================================================
+cell_typography.py: font sizes, line widths and export settings for Cell figures (matplotlib)
 Python equivalent of cell_typography.R. Same canvas widths, same scaling,
 same targets, so R and Python panels match when combined.
 

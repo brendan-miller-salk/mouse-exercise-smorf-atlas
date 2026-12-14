@@ -10,7 +10,7 @@ repository-code: https://github.com/brendan-miller-salk/mouse-exercise-smorf-atl
 url: https://huggingface.co/spaces/brmiller/mouse-exercise-smorf-atlas
 license: MIT
 version: 1.0.0
-date-released: 2026-12-01
+date-released: 2026-12-11
 preferred-citation:
   type: article
   title: "A multi-tissue smORF catalog of exercise responsiveness"

@@ -138,7 +138,7 @@ for run in RUNS:
     r["primary_pass_le150aa"] = rate(small.primary)
     r["comprehensive_stop_le150aa"] = rate(small.comp_stop)
 
-    # sanity: the same Primary rate on the archived pre-rerun outputs (the first submission's numbers)
+    # check: the same Primary rate on an archived earlier run, if present
     try:
         t0 = pd.read_csv(rp.run_dir(run) / "results_2026-09" / "scoring" / "thresholds.tsv", sep="\t").iloc[0]
         c0 = pd.read_csv(rp.run_dir(run) / "results_2026-09" / "scoring" / "cds_calibration.tsv", sep="\t")

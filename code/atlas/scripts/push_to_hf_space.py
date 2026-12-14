@@ -14,7 +14,7 @@ What ships
     from that dataset); otherwise it ships inside the Space.
 
 The Space needs YAML front matter in its README (sdk, app_port, ...). It is
-prepended to the uploaded copy only, so your GitHub README stays clean.
+prepended to the uploaded copy only, so the GitHub README stays clean.
 Files you delete locally are not deleted on the Space; remove them in the
 Space's Files tab.
 

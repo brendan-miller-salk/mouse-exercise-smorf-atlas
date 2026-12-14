@@ -1,6 +1,6 @@
 # DESeq2 on one tissue's bulk RNA-seq (results/bulk_rnaseq/counts.tsv), for Figure 4: Quad by
 # default (-> deseq_quad/), or any library prefix given as the argument (-> deseq_<Tissue>/).
-# Follows the original submission's DESeq2 script: ~ Sex * Group * Time,
+# Design ~ Sex * Group * Time,
 # references M / Sed / ZT16, rowSums >= 5, fitType local, poscounts, the same contrasts.
 # One change: size factors use only GENCODE genes (controlGenes), because featureCounts -O
 # counts host-gene reads again on the overlapping smORF rows.
@@ -127,7 +127,7 @@ print(round(sizeFactors(dds), 3))
 dds <- DESeq(dds, fitType = "local", parallel = TRUE)
 saveRDS(dds, file.path(OUT, sprintf("%s_dds.rds", tolower(TISSUE))))
 
-# --- contrasts (example_deseq.R:278-331) -------------------------------------------------
+# --- contrasts -------------------------------------------------
 coef_names <- resultsNames(dds)
 print(coef_names)
 need <- c("Sex_F_vs_M", "Group_RW_vs_Sed", "Time_ZT4_vs_ZT16", "SexF.GroupRW",
@@ -203,7 +203,7 @@ for (nm in names(res_list)) {
               sum(p[rownames(dds) %in% musc] < 0.05, na.rm = TRUE)))
 }
 
-# --- PCA on Exercise_main padj < 0.05 (example_deseq.R:336-364) --------------------------
+# --- PCA on Exercise_main padj < 0.05 --------------------------
 p <- res_list$Exercise_main$padj
 sig <- rownames(dds)[!is.na(p) & p < 0.05]
 cat(sprintf("\nPCA rows (Exercise_main padj < 0.05): %d\n", length(sig)))

@@ -1,4 +1,4 @@
-"""Compare each run's old results/ with results_rerun/ (2026-11-20 rerun at workflow commit 335c92a).
+"""Compare each run's results/ with a rerun's results_rerun/ at the same workflow commit.
 
 Run on the cluster from the project root with the score env's python:
     PYTHONNOUSERSITE=1 <score python> code/tables/compare_rerun.py liver muscle adipose/bat ...

@@ -762,7 +762,7 @@ def load_data(fp):
     df = df.reset_index(drop=True)
     df[ID_COL] = df[ID_COL].astype(str)
     # One consolidating copy: prepare()'s column assignments leave the frame in hundreds of blocks,
-    # and every slice of a fragmented frame paid to reorganise it (2026-11-24 profile).
+    # and every slice of a fragmented frame paid to reorganise it.
     df = df.copy()
     try:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -795,7 +795,7 @@ def _entry_index(_df, fp):
 # browser (st.image(url)) can 403. hf_hub_download fetches server-side into a
 # disk cache, and the local path is what st.image gets.
 # No listing of the dataset first: listing its ~50,000 files took ~10 s, on the
-# first entry page after every boot (2026-11-24). A missing file is one failed
+# first entry page after every boot. A missing file is one failed
 # request, and the None is cached like a path.
 @st.cache_resource(show_spinner=False, max_entries=4096)
 def _download_asset(rel):
@@ -887,7 +887,7 @@ def _pdf_size(path):
 @st.cache_resource(show_spinner=False, max_entries=256)
 def _fitted_png(path, width):
     """The PNG as st.image would send it (bilinear down to `width`), computed once: st.image
-    re-resized the 2160 px cartoons on every view (~0.17 s each, 2026-11-24)."""
+    re-resized the 2160 px cartoons on every view (~0.17 s each)."""
     from PIL import Image
     im = Image.open(path)
     if im.width <= width:
@@ -981,7 +981,7 @@ def _restore_filter_state():
 
 
 # =============================================================================
-# FACETS (checkbox / range / flags) — cross-filtered live counts
+# FACETS (checkbox / range / flags): cross-filtered live counts
 # =============================================================================
 # A widget's identity includes its LABEL. The live count lives in the label,
 # so every recount mints a "new" widget that falls back to its default; that
@@ -1007,8 +1007,8 @@ def _tokens(_df, col, sep, fp):
 
 
 # Counting runs on boolean arrays over the FULL frame, never on sliced frames: drawing each facet
-# against its own filtered copy of the 132-column table was ~2/3 of every click on the Space
-# (2026-11-24). Each piece below is computed once per data fingerprint.
+# against its own filtered copy of the 132-column table was ~2/3 of every click on the Space.
+# Each piece below is computed once per data fingerprint.
 @st.cache_resource(show_spinner=False, max_entries=64)
 def _token_codes(_df, col, sep, fp):
     """_tokens as integers: (row position of each token, value code, values, value -> code), so a
@@ -1164,7 +1164,7 @@ def _render_facet(f, keep, domains, rm, tc=None):
                   step=f.get("step"), key=k, help=f.get("help"))
         lo, hi = _clamp(stored_value(k, b), b)
         n = _in_range(rm[(f["key"], None)], lo, hi, f.get("keep_missing", True)) & keep
-        st.caption(f"→ {int(n.sum()):,} {NOUN_PLURAL} in range")
+        st.caption(f"{int(n.sum()):,} {NOUN_PLURAL} in range")
         return
     # Help as a caption, not on the first box: the first box must not change
     # parameters between runs (identity again).
@@ -1334,7 +1334,7 @@ def _render_active_filter_bar(chips, shown, total):
 
 
 # Sorting returns row labels and touches only the key columns: sort_values on the frame copied all
-# 132 columns on every click (2026-11-24). Only the page on screen is materialised.
+# 132 columns on every click. Only the page on screen is materialised.
 def _grouped(filtered, idx, group_col):
     if group_col:
         idx = filtered[group_col].loc[idx].sort_values(kind="mergesort", na_position="last").index
@@ -1399,7 +1399,7 @@ def _render_results_table(filtered, group_col):
     """Fragment: switching the column view, the sort or the page reruns only this block.
 
     Only one page goes to the browser: all 27,088 rows were 1.6-4.4 MB on the wire per
-    row-changing click (2026-11-24). Sort by therefore sorts server-side across every page."""
+    row-changing click. Sort by therefore sorts server-side across every page."""
     views = getattr(C, "COLUMN_VIEWS", None) or {"All columns": None}
     names = list(views)
     if st.session_state.get("table_view") not in names:
@@ -1429,7 +1429,7 @@ def _render_results_table(filtered, group_col):
             d = COLUMNS.get(c, {}).get("description")
             if d:
                 groups.setdefault(d, []).append(c)
-        lines = [f"- **{label_of(cs[0]) if len(cs) == 1 else label_of(cs[0]) + ' … ' + label_of(cs[-1])}** — {d}"
+        lines = [f"- **{label_of(cs[0]) if len(cs) == 1 else label_of(cs[0]) + ' to ' + label_of(cs[-1])}**: {d}"
                  for d, cs in groups.items()]
         st.markdown("\n".join(lines) or "No column descriptions for this view.")
 
@@ -1569,21 +1569,21 @@ def _render_downloads(filtered, group_col, fp):
         # while collapsed, so building here cost ~1 s of server time per click
         # on the Space. The files stay ready until the filtered rows change.
         if st.session_state.get("_dl_ready") != view_key:
-            c1.button(f"Prepare current view — {len(filtered):,} rows", key="dl_prepare",
+            c1.button(f"Prepare current view: {len(filtered):,} rows", key="dl_prepare",
                       on_click=_prepare_downloads, args=(view_key,),
                       use_container_width=True,
                       help="Builds the CSV table" + (" and FASTA sequences" if SEQ_COL else "")
                            + " of the rows the filters keep.")
         else:
             c1.download_button(
-                f"Table (.csv) — {len(filtered):,} rows", data=_export_csv(view_key, fp, view),
+                f"Table (.csv): {len(filtered):,} rows", data=_export_csv(view_key, fp, view),
                 file_name=f"{slug}_filtered_{len(filtered)}.csv", mime="text/csv",
                 use_container_width=True, key="dl_csv", on_click="ignore")
             if SEQ_COL:
                 fasta = _export_fasta(view_key, fp, view)
                 n = fasta.count(">")
                 c2.download_button(
-                    f"Sequences (.fasta) — {n:,} entries", data=fasta,
+                    f"Sequences (.fasta): {n:,} entries", data=fasta,
                     file_name=f"{slug}_filtered_{n}.fasta", mime="text/plain",
                     use_container_width=True, disabled=n == 0, key="dl_fasta",
                     on_click="ignore")
@@ -1764,13 +1764,13 @@ def render_entry_page(df, key, fp):
     label = _entry_index(df, fp).get(str(key))
     if label is None:
         st.warning(f"No {NOUN} matches `{key}`. The link may be stale.")
-        if st.button("← Back to results", key="entry_back_missing"):
+        if st.button("Back to results", key="entry_back_missing"):
             _back_to_results()
             st.rerun()
         return
     row = df.loc[label]
 
-    if st.button("← Back to results", key="entry_back"):
+    if st.button("Back to results", key="entry_back"):
         _back_to_results()
         st.rerun()
 

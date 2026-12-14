@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Build every supplementary table for the revision, as submission-ready .xlsx files.
+"""Build every supplementary table as .xlsx files.
 
 One file per table, Table_S1 .. Table_S5, each with a title row, a description, a
 header row and frozen panes (Cell Press supplementary-table conventions).
@@ -352,7 +352,7 @@ def main():
 
     if PROBLEMS:
         print("\n" + "=" * 70)
-        print("MISMATCHES vs the paper — fix the text or the analysis:")
+        print("MISMATCHES vs the paper: fix the text or the analysis:")
         for p in PROBLEMS:
             print(f"  - {p}")
         print("=" * 70)

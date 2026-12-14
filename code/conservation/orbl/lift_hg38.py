@@ -6,8 +6,8 @@
 Each exon's two ends are lifted separately. An ORF is kept if every end maps to exactly one place, all on one
 chromosome and strand, with the exon order preserved; exon lengths may change (indels), as in Deutsch et al. 2026,
 whose ORBL counts an ORF as intact whatever its length. ORBL itself then checks that the human sequence is an ORF
-(ATG start, stop at the end, length a multiple of 3, no in-frame stop) and returns NA if not. (Until 2026-12-08 every
-exon's length had to be unchanged, which dropped 22% of Reviewed smORFs for in-frame indels alone.) Biotype 'X+both' becomes two lines,
+(ATG start, stop at the end, length a multiple of 3, no in-frame stop) and returns NA if not. Exon lengths may change on lifting:
+requiring them unchanged would drop 22% of Reviewed smORFs for in-frame indels alone. Biotype 'X+both' becomes two lines,
 X+1 and X+2. Writes results/conservation/orbl/inputs/hg38.in: coords<TAB>strand<TAB>biotype<TAB>pan_id<TAB>smorf_type.
 """
 import csv

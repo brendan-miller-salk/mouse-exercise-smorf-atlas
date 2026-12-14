@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run ORBL over an input in chunks of 500 lines, one at a time (each ORF is one request to the Broad's CodAlignView
 # server, so this stays serial). Finished chunks are skipped on a rerun; a failed chunk is retried up to 3 times.
-# An ORF that ORBL itself rejects with an AssertionError (2026-12-08: pan_056902 lifts to 2 nt of hg38, "Fewer
+# An ORF that ORBL itself rejects with an AssertionError (e.g. pan_056902 lifts to 2 nt of hg38, "Fewer
 # than 3 non-gap bases") is logged to OUTDIR/skipped.tsv and left out; the chunk goes on from the next line.
 # summarize.py counts an ORF missing from orbl.tsv as not lifted.
 #   bash code/conservation/orbl/run_orbl.sh ALNSET INPUT OUTDIR [orbl.py options]
@@ -10,7 +10,7 @@
 set -euo pipefail
 ALNSET=$1 IN=$2 OUTDIR=$3; shift 3
 ORBL=${ORBL_DIR:?set ORBL_DIR to the ORBL_tools folder}/orbl.py
-TIMEOUT=${ORBL_TIMEOUT:-1800}   # s per orbl.py call; a chunk takes ~6.5 min. 2026-12-08: a server request hung 2 h
+TIMEOUT=${ORBL_TIMEOUT:-1800}   # s per orbl.py call; a chunk takes ~6.5 min. a server request once hung 2 h
 mkdir -p "$OUTDIR/chunks"
 split -l 500 -d -a 3 "$IN" "$OUTDIR/chunks/in."
 n=$(ls "$OUTDIR"/chunks/in.* | wc -l)

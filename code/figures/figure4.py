@@ -10,8 +10,7 @@
      quad RW vs Sed cells, and Spearman rho per cell over every MetaMEx FDR < 0.05 gene
   D-I  muscle-specific Unreviewed smORFs (Comprehensive in muscle Ribo-seq; group vs the mean of the other
      groups, padj < 0.05 and log2 FC >= 1; code/analysis/deseq_tissues.R), RW vs Sed by architecture
-     (general_smorf_type, Figure 1E's rows). The all-smORF grid that sat beside B's genes was dropped;
-     its counts stay in the statistics file
+     (general_smorf_type, Figure 1E's rows). The all-smORF counts are in the statistics file.
   J-L  lncRNA smORFs of the Muscle tau cluster (figure2), Comprehensive in muscle, with
      padj < 0.05 for the exercise, sex and time main effects (one each, lowest padj): DESeq2
      normalized counts, and quadriceps Ribo-seq P-sites (smorf_cartoons.draw_panel)
@@ -672,7 +671,7 @@ for i, (letter, grp) in enumerate(VOLC_PANELS):
     mark = "+" if grp == "TrEMBL" else ""              # counts shared with the host CDS (key note)
     name = grp if grp == "TrEMBL" else grp.lower()
     volc_stats[grp] = volcano_grid(letter, f"Muscle {name}{mark} smORFs (n = {len(VOL_IDS[grp]):,})",
-                                   VOL_IDS[grp], cell_res, c_ * GRID, ROW_Y[1 + r_], ROW_H[1 + r_])
+                                   VOL_IDS[grp], cell_res, c_ * GRID, ROW_Y[1 + r_], ROW_H[1 + r_], counts=True)
 
 
 
@@ -851,7 +850,7 @@ def supp_key(key_y, runs):
 
 def grid(letter, g, b, title, x0, y0):
     tis_stats[b] = volcano_grid(letter, f"{title} (n = {len(spec_ids[g]):,})", spec_ids[g], tis_cell[b],
-                                x0, y0, S6_VH, f=figS, tint=TINT[b])
+                                x0, y0, S6_VH, f=figS, tint=TINT[b], counts=True)
 
 
 # S6: all ten tissue grids, three per row, in the Figure 1 tissue order.

@@ -22,7 +22,7 @@ RUNS = dict(rp.RUNS)
 SPECIES = ["rat", "human", "cow", "chicken", "zebrafish"]          # nearest to farthest
 LABEL = {"mouse": "Mouse", "rat": "Rat", "human": "Human", "cow": "Cow", "chicken": "Chicken",
          "zebrafish": "Zebrafish"}
-# divergence from mouse, million years (TimeTree 5 adjusted times; checked 2026-11-16)
+# divergence from mouse, million years (TimeTree 5 adjusted times)
 MYA = {"rat": 13, "human": 84, "cow": 89, "chicken": 319, "zebrafish": 435}
 SETS = [("comp", "Comprehensive only", COL_COMP), ("prim", "Primary", COL_PRIM)]
 

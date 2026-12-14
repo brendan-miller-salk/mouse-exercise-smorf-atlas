@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """results/catalog/{reviewed,unreviewed}_smorfs.pep -> DeepLoc 2.1 inputs.
 
-The Comprehensive smORF set (23,836 pan_ids) has fewer distinct proteins than ORFs, and
+The Comprehensive smORF set has fewer distinct proteins than ORFs, and
 DeepLoc's output depends only on the sequence, so each distinct sequence is predicted once.
 
   results/localization/deeploc/input/seq_map.tsv         pan_id, set (reviewed/unreviewed), seq_id,

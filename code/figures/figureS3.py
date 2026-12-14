@@ -13,8 +13,7 @@ A-F  AUG-start Primary Unreviewed smORFs of each architecture (Figure 1E's class
      matches with no ORF are counted in the statistics, not drawn.
 H    ORBL funnel: AUG-start Unreviewed smORFs -> lifted to hg38 -> intact ORF in human -> ORF type with an ORBLq.
 All Unreviewed together, the Reviewed control, ShortStop and ORBLq by ORF type are Figure 1F-H;
-the data are shared through conservation_data.py (Primary only). figureS3_slides.py (an older design) still
-executes the data section below.
+the data are shared through conservation_data.py (Primary only).
 """
 import sys
 from pathlib import Path
@@ -37,7 +36,7 @@ for ttf in (SCRIPTS / "fonts").glob("Arial*.ttf"):
 sys.path.insert(0, str(rp.TYPOGRAPHY))
 import cell_typography as ct  # noqa: E402
 
-W, H = ct.PRINT_MM["full"] / 25.4, 4.6
+W, H = ct.PRINT_MM["full"] / 25.4, 4.35
 SZ = ct.cell_sizes(canvas_width=W, print_layout="full")
 T_TAG, T_TTL, T_TXT = SZ.tag, 7.0, 6.0
 FIGDIR = rp.fig_dir("figureS3")
@@ -53,7 +52,7 @@ LW = 0.6
 # ── data (shared with Figure 1F-H: conservation_data.py) ──────────────────────────────────────────
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from conservation_data import *  # noqa: E402,F401,F403
-SETS = [("prim", "Primary", COL_PRIM)]                             # figureS3_slides.py (older design)
+SETS = [("prim", "Primary", COL_PRIM)]
 N = {"prim": len(rep)}
 tab = {("prim", s): rep[s].value_counts().reindex(["conserved", "not_conserved", "untestable"], fill_value=0)
        for s in SPECIES}
@@ -107,7 +106,7 @@ def row_label(x_in, y_in, text):
 TIPS = ["mouse"] + SPECIES
 A_ROWS = TIPS + ["untestable"]
 ROW = {s: i for i, s in enumerate(A_ROWS)}
-TIP_LABEL = dict(LABEL, mouse="Mouse (query)")
+TIP_LABEL = dict(LABEL, mouse="Mouse")
 UNT_LABEL = "Too short to test"
 
 
@@ -167,7 +166,7 @@ MP = (W - BX0_ - 0.05) / 3                          # bar-column pitch
 MBW = MP - 0.78                                     # bar axes width; the rest is 'n (%)  identical'
 KEY_TOP = 0.05                                      # key on top, above A
 T_LINE = 0.17                                       # panel title line above the axes
-M_TOP = [KEY_TOP + 0.42 + GAP + T_LINE]
+M_TOP = [KEY_TOP + 0.16 + GAP + T_LINE]
 M_TOP.append(M_TOP[0] + MH + 0.13 + 0.15 + T_LINE)                  # A-C -> D-F: no axis title between them
 M_TOP.append(M_TOP[1] + MH + 0.13 + 0.17 + 0.15 + T_LINE)           # D-F -> G-H: the shared axis title
 PANELS = ([(arch, rep[rep.general_smorf_type == arch]) for arch in ARCH_ROWS]
@@ -182,11 +181,9 @@ for i, (name, g) in enumerate(PANELS):
         tr = tree_panel(0.15, y0, MTREE, MH)
     tag(0.0 if col == 0 else bx - 0.17, y0 - 0.165, "ABCDEFG"[i])     # on the title line
     ax = level_bars(bx, y0, MBW, MH, v, n, 3)
-    title(ax, f"{name} (n = {f(n)})" if name.startswith("Non-AUG") else f"{name}, AUG start (n = {f(n)})",
-          x=-(bx - 0.16) / MBW if col == 0 else 0)
-row_label(W / 2, M_TOP[1] + MH + 0.15, "A-F: AUG-start Unreviewed smORFs of each architecture whose protein sequence "
-          "DIAMOND matched, with an ORF across the match: number (% of n)")
-row_label(BX0_ + MBW / 2 - 0.1, M_TOP[2] + MH + 0.15, "Matched, with an ORF across the match: number (% of n)")
+    title(ax, f"{name.replace(' Unreviewed', '')} (n = {f(n)})", x=-(bx - 0.16) / MBW if col == 0 else 0)
+row_label(W / 2, M_TOP[1] + MH + 0.15, "Matched smORFs")
+row_label(BX0_ + MBW / 2 - 0.1, M_TOP[2] + MH + 0.15, "Matched smORFs")
 # time scale: 100 My bar in the empty left end of G's 'Too short to test' row
 tr.plot([MYA["zebrafish"], MYA["zebrafish"] - 100], [ROW["untestable"]] * 2, color=TXT, lw=LW,
         solid_capstyle="butt", clip_on=False)
@@ -209,10 +206,10 @@ for j, (c, lab) in enumerate(FUN):
     fa.text(n_, j, f"{f(n_)} ({100 * n_ / N_AUG:.0f}%)", fontsize=T_TXT, ha="left", va="center", transform=after(fa))
     fig.text((HX0 - 0.04) / W, 1 - (M_TOP[2] + MH * (j + 0.5) / len(FUN)) / H, lab, fontsize=T_TXT, ha="right",
              va="center")
-title(fa, f"ORBL, AUG-start Unreviewed (n = {f(N_AUG)})", x=-(HX0 - BX0_ - MP + 0.0) / HW)
-row_label(HX0 + HW / 2, M_TOP[2] + MH + 0.15, "smORFs: number (% of n)")
+title(fa, f"ORBL (n = {f(N_AUG)})", x=-(HX0 - BX0_ - MP + 0.0) / HW)
+row_label(HX0 + HW / 2, M_TOP[2] + MH + 0.15, "smORFs")
 
-# key, one block on top: title, swatches, then what the green number is
+# key, one block on top: title and swatches (what the green number is: legend)
 KX = 1.6
 fig.text(0.15 / W, 1 - (KEY_TOP + 0.08) / H, "ORF in the matched transcript:", fontsize=T_TXT, fontweight="bold",
          ha="left", va="center")
@@ -220,9 +217,6 @@ fig.legend(handles=[matplotlib.patches.Patch(color=c, label=nm) for _, nm, c in 
            + [matplotlib.patches.Patch(color=COL_UNT, label="Too short to test")],
            loc="center left", bbox_to_anchor=(KX / W, 1 - (KEY_TOP + 0.08) / H), ncol=4, frameon=False,
            fontsize=T_TXT, handlelength=1.2, handleheight=0.8, borderaxespad=0, columnspacing=1.4)
-fig.text(KX / W, 1 - (KEY_TOP + 0.22) / H, "Bar label: number matched (% of n), then in green the number with the "
-         "identical ORF (same start and stop codon).\nMatches with no ORF (a stop codon inside the match) are not "
-         "counted.", fontsize=T_TXT, ha="left", va="top", color=GREY_TXT, linespacing=1.1)
 print(f"layout bottom {M_TOP[2] + MH + 0.3:.2f} in of {H:.2f}")
 
 

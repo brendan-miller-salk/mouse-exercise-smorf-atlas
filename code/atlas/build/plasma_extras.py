@@ -3,7 +3,7 @@
 
 The atlas holds every Comprehensive smORF. It also holds each smORF (is_smorf) that is `excluded` in every dataset
 but whose protein contains a reported (tier A/B) plasma proteomics peptide (code/atlas/build/seer/plasma_peptides.tsv),
-I and L treated as equal: 24 pan_ids on 2026-11-30. One definition, used by
+I and L treated as equal: 24 pan_ids. One definition, used by
 code/analysis/smorf_cartoons.py --pan (which pan_ids to draw) and build_atlas_data.py (which rows to add).
 pan_ids are renumbered by combine_results.py, so the list is computed, never stored.
 
