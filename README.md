@@ -5,7 +5,7 @@
 [![Data](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25070346-blue)](https://doi.org/10.5281/zenodo.25070346)
 [![Workflow](https://img.shields.io/badge/DOI%20(workflow)-10.5281%2Fzenodo.25070375-blue)](https://doi.org/10.5281/zenodo.25070375)
 
-Code and data for Miller and Pai et al., **"A multi-tissue smORF catalog of exercise responsiveness"**.
+Code and data for Miller and Pai et al., **"A multi-tissue smORF catalog of exercise responsiveness"**, under peer review.
 
 The catalog holds smORFs (up to 150 amino acids) called from nine mouse Ribo-seq datasets: six tissues and three
 adipocyte types. Bulk RNA-seq of 24 tissues adds each smORF's tissue specificity and exercise response.
